@@ -52,7 +52,7 @@ public fun AppRoot(
 
     LaunchedEffect(doOnboarding) {
         if (doOnboarding == true) navController.navigateToOnboarding()
-        else if (doOnboarding == false) navController.navigateToOverview()
+        else if (doOnboarding == false) navController.navigateToOverview(state.settings.unlock)
     }
 
     AppTheme(
@@ -85,7 +85,7 @@ public fun AppRoot(
                 )
 
                 onboarding(
-                    onFinished = navController::navigateToOverview,
+                    onFinished = { navController.navigateToOverview(state.settings.unlock) },
                     onImport = navController::navigateToImport,
                     navController = navController
                 )

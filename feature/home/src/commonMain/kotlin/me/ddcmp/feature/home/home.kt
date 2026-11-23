@@ -1,8 +1,10 @@
 package me.ddcmp.feature.home
 
+import androidx.compose.runtime.Composable
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.compose.composable
+import me.bumiller.ddcmp.ui.common.biometric.navigateSecured
+import me.bumiller.ddcmp.ui.common.biometric.securableComposable
 import me.ddcmp.feature.dream.dream
 import me.ddcmp.feature.dream.navigateToAddDream
 import me.ddcmp.feature.dream.navigateToDreamDetail
@@ -22,8 +24,9 @@ import me.ddcmp.feature.tag.tag
 /**
  * Navigates to the overview route.
  */
-public fun NavController.navigateToOverview(): Unit =
-    navigate(HomeRoutes.Overview)
+public fun NavController.navigateToOverview(isOverviewLocked: Boolean): Unit =
+    if(isOverviewLocked) navigateSecured(HomeRoutes.OverviewLocked)
+else navigate(HomeRoutes.Overview)
 
 /**
  * Adds the home destinations to the navigation graph.
@@ -56,7 +59,7 @@ public fun NavGraphBuilder.home(
         navController = navController
     )
 
-    composable<HomeRoutes.Overview> {
+    val overviewCall = @Composable {
         OverviewEntry(
             onAddDream = navController::navigateToAddDream,
             onGoToSettings = onGoToSettings,
@@ -69,4 +72,7 @@ public fun NavGraphBuilder.home(
             onLoaded = onLoaded
         )
     }
+
+    securableComposable<HomeRoutes.OverviewLocked>(navController) { overviewCall() }
+    securableComposable<HomeRoutes.Overview>(navController) { overviewCall() }
 }

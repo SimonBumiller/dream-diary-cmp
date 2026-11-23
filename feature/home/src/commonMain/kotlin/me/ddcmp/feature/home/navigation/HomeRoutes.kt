@@ -8,4 +8,7 @@ internal sealed interface HomeRoutes {
     @Serializable
     data object Overview : HomeRoutes
 
+    @Serializable
+    data object OverviewLocked : HomeRoutes
+
 }
