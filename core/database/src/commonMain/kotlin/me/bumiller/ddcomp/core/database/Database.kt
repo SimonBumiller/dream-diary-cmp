@@ -61,7 +61,10 @@ private const val DB_VERSION = 10
         AttachmentMetaEntity::class
     ],
     autoMigrations = [
-        AutoMigration(from = 7, to = 8) // Migration for release 1.0.0|1.0.1|1.0.2 -> 1.1.0|1.1.1
+        // We don't support migrations from versions lower than 7
+        AutoMigration(from = 7, to = 8), // Migration for release 1.0.0|1.0.1|1.0.2 -> 1.1.0|1.1.1
+        AutoMigration(from = 8, to = 9),
+        // Migration from 9 to 10 is specified
     ]
 )
 @TypeConverters(InstantConverter::class, DurationConverter::class)
