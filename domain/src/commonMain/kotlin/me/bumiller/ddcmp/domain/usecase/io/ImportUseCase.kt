@@ -27,7 +27,7 @@ public class ImportUseCase(
     private val importRepository: ImportLogRepository,
     private val attachmentMetaRepository: AttachmentMetaRepository,
     private val attachmentStorage: AttachmentStorage
-): UseCase<ImportUseCase.I, Long> {
+) : UseCase<ImportUseCase.I, Long> {
 
     override suspend fun invoke(i: I): Long {
         personRepository.deleteAll()

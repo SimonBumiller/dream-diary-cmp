@@ -46,7 +46,7 @@ internal fun OverviewCurrentWeekCard(
             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest
         )
     ) {
-        if(currentWeekRelative is Stat.Present) {
+        if (currentWeekRelative is Stat.Present) {
             DataDisplay(
                 modifier = Modifier,
                 relative = currentWeekRelative.stat

@@ -13,7 +13,7 @@ import me.ddcmp.feature.tag.entries.taglist.TagListViewModel.ViewModelEvent.Navi
 
 internal class TagListViewModel(
     getTags: AllTagUseCase
-): AppViewModel<UiEvent, ViewModelEvent>() {
+) : AppViewModel<UiEvent, ViewModelEvent>() {
 
     private val tagsQueryPersons = AllTagUseCase.I(
         sortMode = SortMode.TagSort.Color,
@@ -43,16 +43,16 @@ internal class TagListViewModel(
         UiEvent.ClickOnBack -> fireEvent(NavigateBack)
     }
 
-    sealed interface UiEvent: UIE {
-        data object ClickOnAdd: UiEvent
-        data object ClickOnBack: UiEvent
-        data class ClickEditTag(val tagId: Long): UiEvent
+    sealed interface UiEvent : UIE {
+        data object ClickOnAdd : UiEvent
+        data object ClickOnBack : UiEvent
+        data class ClickEditTag(val tagId: Long) : UiEvent
     }
 
-    sealed interface ViewModelEvent: VME {
-        data object NavigateBack: ViewModelEvent
-        data object NavigateAdd: ViewModelEvent
-        data class NavigateEdit(val tagId: Long): ViewModelEvent
+    sealed interface ViewModelEvent : VME {
+        data object NavigateBack : ViewModelEvent
+        data object NavigateAdd : ViewModelEvent
+        data class NavigateEdit(val tagId: Long) : ViewModelEvent
     }
 
 }

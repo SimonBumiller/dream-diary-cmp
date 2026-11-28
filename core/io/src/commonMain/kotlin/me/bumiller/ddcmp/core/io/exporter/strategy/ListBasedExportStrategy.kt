@@ -89,7 +89,7 @@ internal class ListBasedExportStrategy(
                 writeListBased(dreamsToTags, DREAMS_TO_TAGS_FILE_NAME)
                 writeListBased(personsToTags, PERSONS_TO_TAGS_FILE_NAME)
             }
-        } catch(e: IOException) {
+        } catch (e: IOException) {
             captureException(e)
             return DataExportStrategy.DataResult.WriteError(e)
         }
@@ -109,6 +109,7 @@ internal class ListBasedExportStrategy(
         private const val DREAMS_TO_TAGS_FILE_NAME = "dreams_tags"
         private const val PERSONS_TO_TAGS_FILE_NAME = "persons_tags"
     }
+
     private inline fun <reified T> ZipOutputStream.writeListBased(
         list: List<T>,
         fileName: String

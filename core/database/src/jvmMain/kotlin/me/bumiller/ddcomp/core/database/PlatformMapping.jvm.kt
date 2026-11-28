@@ -21,17 +21,18 @@ internal actual object PlatformMapping {
 
     actual object Reverse {
 
-        actual fun backupDestination(entity: BackupDestinationEntity): BackupDestination = entity.run {
-            val isLocalPath = localJvmPath != null
+        actual fun backupDestination(entity: BackupDestinationEntity): BackupDestination =
+            entity.run {
+                val isLocalPath = localJvmPath != null
 
-            if(isLocalPath) BackupDestination.LocalDirectory(
-                id = id,
-                created = created,
-                directory = PlatformFile(localJvmPath)
-            )
+                if (isLocalPath) BackupDestination.LocalDirectory(
+                    id = id,
+                    created = created,
+                    directory = PlatformFile(localJvmPath)
+                )
 
-            error("No other backup destination candidate found.")
-        }
+                error("No other backup destination candidate found.")
+            }
 
     }
 }

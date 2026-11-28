@@ -21,7 +21,7 @@ public actual class DirectoryPickerResultLauncher(
     }
 }
 
-private class OpenDocumentTreePersistable: ActivityResultContracts.OpenDocumentTree() {
+private class OpenDocumentTreePersistable : ActivityResultContracts.OpenDocumentTree() {
 
     override fun createIntent(context: Context, input: Uri?): Intent {
         val superIntent = super.createIntent(context, input)
@@ -47,7 +47,7 @@ public actual fun rememberPersistableDirectoryPickerLauncher(
         val flags = FLAG_GRANT_READ_URI_PERMISSION or
                 FLAG_GRANT_WRITE_URI_PERMISSION
 
-        if(uri != null) {
+        if (uri != null) {
             context.contentResolver.takePersistableUriPermission(uri, flags)
         }
 

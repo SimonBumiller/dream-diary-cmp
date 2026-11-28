@@ -69,11 +69,12 @@ private fun colorsForTag(tag: Tag) = InputChipDefaults.inputChipColors(
 )
 
 @Composable
-private fun borderForTag(tag: Tag, enabled: Boolean, selected: Boolean) = InputChipDefaults.inputChipBorder(
-    enabled = enabled,
-    selected = selected,
-    borderColor = Color(tag.color)
-)
+private fun borderForTag(tag: Tag, enabled: Boolean, selected: Boolean) =
+    InputChipDefaults.inputChipBorder(
+        enabled = enabled,
+        selected = selected,
+        borderColor = Color(tag.color)
+    )
 
 @Composable
 public fun PersonInputChip(
@@ -96,7 +97,8 @@ public fun PersonInputChip(
         onClick = onClick,
         onLongClick = onLongClick,
         selected = selected,
-        border = tag?.let { borderForTag(it, enabled, selected) } ?: InputChipDefaults.inputChipBorder(enabled, selected),
+        border = tag?.let { borderForTag(it, enabled, selected) }
+            ?: InputChipDefaults.inputChipBorder(enabled, selected),
         colors = tag?.let { colorsForTag(it) } ?: InputChipDefaults.inputChipColors(),
     )
 }

@@ -78,13 +78,13 @@ internal class EmotionListViewModel(
         data object AddEmotion : UiEvent
         data object AddBasicEmotions : UiEvent
         data class SelectEmotion(val emotion: Emotion?) : UiEvent
-        data class EditEmotion(val id: Long): UiEvent
+        data class EditEmotion(val id: Long) : UiEvent
     }
 
     sealed interface ViewModelEvent : VME {
         data object NavigateBack : ViewModelEvent
         data object NavigateToAdd : ViewModelEvent
-        data class NavigateToEdit(val id: Long): ViewModelEvent
+        data class NavigateToEdit(val id: Long) : ViewModelEvent
     }
 
 }

@@ -6,8 +6,8 @@ import androidx.datastore.preferences.core.Preferences
 import me.bumiller.ddcmp.domain.infrastructure.SettingsStore
 import okio.Path
 import org.koin.core.module.Module
-import org.koin.core.scope.Scope
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.scope.Scope
 import org.koin.dsl.bind
 import org.koin.dsl.module
 

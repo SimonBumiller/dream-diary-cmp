@@ -6,8 +6,8 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import me.bumiller.ddcmp.domain.model.dream.Dream
-import me.bumiller.ddcmp.domain.model.emotion.Emotion
 import me.bumiller.ddcmp.domain.model.dream.Person
+import me.bumiller.ddcmp.domain.model.emotion.Emotion
 import me.bumiller.ddcmp.domain.model.meta.SortDirection
 import me.bumiller.ddcmp.domain.model.meta.SortMode
 import me.bumiller.ddcmp.domain.stats.person.PersonInfluencingEmotionsStatistic
@@ -102,26 +102,32 @@ internal class PersonDetailViewModel(
         }
         .stateIn(null)
 
-        override suspend fun handleEvent(event: UiEvent) = when (event) {
-            UiEvent.Edit -> fireEvent(Edit(personId))
-            is UiEvent.GoToDream -> fireEvent(GoToDream(event.dream.id, event.dream.confidentiality.locked))
-            UiEvent.GoBack -> fireEvent(GoBack)
-            is UiEvent.ClickEmotion -> fireEvent(GoToEmotion(event.emotion.id))
-            is UiEvent.ClickPerson -> fireEvent(GoToPerson(event.person.id))
-            is UiEvent.ChangeTab -> {
-                fireEvent(GoToPage(event.tab.index))
-                updateUiState<UiState> {
-                    it.copy(selectedTab = event.tab)
-                }
-            }
+    override suspend fun handleEvent(event: UiEvent) = when (event) {
+        UiEvent.Edit -> fireEvent(Edit(personId))
+        is UiEvent.GoToDream -> fireEvent(
+            GoToDream(
+                event.dream.id,
+                event.dream.confidentiality.locked
+            )
+        )
 
-            UiEvent.ClickDelete -> {
-                appScope.launch {
-                    deletePerson(personId)
-                }
-                fireEvent(GoBack)
+        UiEvent.GoBack -> fireEvent(GoBack)
+        is UiEvent.ClickEmotion -> fireEvent(GoToEmotion(event.emotion.id))
+        is UiEvent.ClickPerson -> fireEvent(GoToPerson(event.person.id))
+        is UiEvent.ChangeTab -> {
+            fireEvent(GoToPage(event.tab.index))
+            updateUiState<UiState> {
+                it.copy(selectedTab = event.tab)
             }
         }
+
+        UiEvent.ClickDelete -> {
+            appScope.launch {
+                deletePerson(personId)
+            }
+            fireEvent(GoBack)
+        }
+    }
 
     val occurrenceStats = personOccurrence(personId)
         .stateIn(null)

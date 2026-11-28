@@ -36,7 +36,7 @@ internal data class PeriodicBackupEntity(
 
     val exportId: Long
 
-): BaseEntity {
+) : BaseEntity {
 
     data class Aggregate(
 

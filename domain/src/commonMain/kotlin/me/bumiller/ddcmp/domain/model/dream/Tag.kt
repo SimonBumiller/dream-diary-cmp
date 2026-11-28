@@ -37,7 +37,7 @@ public data class Tag(
      */
     val target: TagTarget
 
-): Unique, Trackable, Editable, Searchable {
+) : Unique, Trackable, Editable, Searchable {
 
     /**
      * What elements the tag targets.

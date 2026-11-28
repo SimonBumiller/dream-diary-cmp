@@ -1,7 +1,6 @@
 package me.bumiller.ddcmp.domain.model.backup
 
 import io.github.vinceglb.filekit.PlatformFile
-import io.github.vinceglb.filekit.isDirectory
 import io.github.vinceglb.filekit.path
 import me.bumiller.ddcmp.domain.model.meta.Trackable
 import me.bumiller.ddcmp.domain.model.meta.Unique
@@ -33,6 +32,11 @@ public sealed interface BackupDestination : Unique, Trackable {
 /**
  * Created a copy with varied id.
  */
-public fun <T: BackupDestination> T.copy(id: Long = this.id): BackupDestination.LocalDirectory = when(this) {
-    is BackupDestination.LocalDirectory -> BackupDestination.LocalDirectory(id, created, directory)
-}
+public fun <T : BackupDestination> T.copy(id: Long = this.id): BackupDestination.LocalDirectory =
+    when (this) {
+        is BackupDestination.LocalDirectory -> BackupDestination.LocalDirectory(
+            id,
+            created,
+            directory
+        )
+    }

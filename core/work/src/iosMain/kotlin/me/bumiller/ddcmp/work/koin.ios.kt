@@ -10,7 +10,6 @@ internal actual fun Module.provideWorkers() {
 }
 
 
-
 internal actual fun Module.providePlatformBackgroundTaskScheduler() {
     single<BackgroundTaskScheduler> { KmpWorkManager.getInstance().backgroundTaskScheduler }
     single<PlatformBackgroundTaskScheduler> { PlatformBackgroundTaskScheduler(get()) }

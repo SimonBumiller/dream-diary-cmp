@@ -44,7 +44,11 @@ internal class LegacyImporter(
                 Json.decodeFromSource<Legacy.Root>(file.source().buffered())
             } catch (e: Exception) {
                 captureException(e)
-                return@withContext ImportResult.Failure.FileFormat(0, startedTimestamp, Clock.System.now())
+                return@withContext ImportResult.Failure.FileFormat(
+                    0,
+                    startedTimestamp,
+                    Clock.System.now()
+                )
             }
 
             // Check data integrity

@@ -3,7 +3,7 @@ package me.bumiller.ddcmp.domain.model
 /**
  * Information about the current platform.
  */
-public data class PlatformInfo (
+public data class PlatformInfo(
 
     /**
      * Whether the platform allows locking the app.

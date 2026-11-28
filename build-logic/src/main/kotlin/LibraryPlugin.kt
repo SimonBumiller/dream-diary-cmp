@@ -2,11 +2,9 @@ import me.bumiller.ddcmp.build.DdcmpConventionPlugin
 import me.bumiller.ddcmp.build.android
 import me.bumiller.ddcmp.build.findIntVersion
 import me.bumiller.ddcmp.build.kotlin
-import me.bumiller.ddcmp.build.sourceSets
 import me.bumiller.ddcmp.build.versionCatalog
 import org.gradle.api.Project
 import org.gradle.api.artifacts.ExternalModuleDependencyBundle
-import org.gradle.api.artifacts.VersionCatalog
 import org.gradle.api.plugins.ExtensionAware
 import org.gradle.api.provider.Provider
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
@@ -56,7 +54,7 @@ open class LibraryPlugin : DdcmpConventionPlugin() {
 
         for (dependency in commonMainProjectDependencies) {
             // We don't allow self-referencing dependencies
-            if(dependency == project.path) continue
+            if (dependency == project.path) continue
 
             sourceSets.commonMain.dependencies {
                 implementation(project(dependency))

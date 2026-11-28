@@ -1,6 +1,5 @@
 package me.ddcmp.feature.io.entries.export_configuration
 
-import androidx.lifecycle.viewModelScope
 import io.github.vinceglb.filekit.PlatformFile
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -11,9 +10,9 @@ import me.bumiller.ddcmp.domain.util.AppCoroutineScope
 import me.bumiller.ddcmp.ui.common.AppViewModel
 import me.bumiller.ddcmp.ui.common.UIE
 import me.bumiller.ddcmp.ui.common.VME
+import me.bumiller.ddcmp.ui.common.model.IOOptionType
 import me.ddcmp.feature.io.entries.export_configuration.ExportConfigViewModel.UiEvent
 import me.ddcmp.feature.io.entries.export_configuration.ExportConfigViewModel.ViewModelEvent
-import me.bumiller.ddcmp.ui.common.model.IOOptionType
 
 internal class ExportConfigViewModel(
     private val export: ExportUseCase,

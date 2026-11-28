@@ -1,6 +1,5 @@
 package me.bumiller.ddcmp.domain.model.meta
 
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**

@@ -3,9 +3,9 @@ package me.ddcmp.feature.settings.entries.order_detail.model
 import me.bumiller.ddcmp.domain.model.backup.PeriodicBackupOrder
 
 internal fun PeriodicBackupOrder.state() =
-    when(active) {
+    when (active) {
         true -> OrderState.Running
-        false -> when(wasActive) {
+        false -> when (wasActive) {
             true -> OrderState.Canceled
             false -> OrderState.Saved
         }

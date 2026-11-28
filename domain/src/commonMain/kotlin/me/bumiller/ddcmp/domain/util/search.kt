@@ -5,7 +5,7 @@ import me.bumiller.ddcmp.domain.model.meta.Searchable
 public fun <T> List<T>.search(query: String, attribute: (T) -> Searchable): List<T> {
     data class SearchDelegate(
         val original: T
-    ): Searchable by attribute(original)
+    ) : Searchable by attribute(original)
 
     return map(::SearchDelegate)
         .search(query)

@@ -20,7 +20,6 @@ import me.bumiller.ddcmp.domain.model.dream.Clearness
 import me.bumiller.ddcmp.domain.model.dream.Confidentiality
 import me.bumiller.ddcmp.domain.model.dream.Dream
 import me.bumiller.ddcmp.domain.model.dream.Intensity
-import me.bumiller.ddcmp.domain.model.dream.Person
 import me.bumiller.ddcmp.domain.model.dream.Tag
 import me.bumiller.ddcmp.domain.model.emotion.Emotion
 import me.bumiller.ddcmp.domain.model.meta.SortMode
@@ -40,9 +39,9 @@ import me.bumiller.ddcmp.ui.common.AppViewModel
 import me.bumiller.ddcmp.ui.common.UIE
 import me.bumiller.ddcmp.ui.common.VME
 import me.ddcmp.feature.dream.components.UiAttachment
-import me.ddcmp.feature.dream.navigation.DreamRoutes
 import me.ddcmp.feature.dream.entries.dreamadd.DreamAddViewModel.ViewModelEvent.GoBack
 import me.ddcmp.feature.dream.entries.dreamadd.DreamAddViewModel.ViewModelEvent.ShowAttachment
+import me.ddcmp.feature.dream.navigation.DreamRoutes
 import kotlin.time.Clock
 import kotlin.time.Instant
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase.I as DreamsQuery

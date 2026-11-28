@@ -7,7 +7,6 @@ import me.bumiller.ddcmp.core.io.common.configureEntry
 import me.bumiller.ddcmp.core.io.exporter.ZipFileExporter.DataExportStrategy
 import me.bumiller.ddcmp.core.io.model.Xml
 import me.bumiller.ddcmp.domain.model.io.IOFileType
-import me.bumiller.ddcmp.domain.usecase.attachment.GetAttachmentsUseCase
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
 import me.bumiller.ddcmp.domain.usecase.emotion.AllEmotionsUseCase
 import me.bumiller.ddcmp.domain.usecase.person.AllPersonUseCase
@@ -48,7 +47,7 @@ internal class XmlExportStrategy(
                 writeXml(Xml.EmotionsRoot(emotions), EMOTIONS_FILE_NAME)
                 writeXml(Xml.TagsRoot(tags), TAGS_FILE_NAME)
             }
-        } catch(e: IOException) {
+        } catch (e: IOException) {
             captureException(e)
             return DataExportStrategy.DataResult.WriteError(e)
         }

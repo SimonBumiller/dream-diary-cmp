@@ -13,6 +13,7 @@ private val DefaultSize = DpSize(360.dp, 640.dp)
  * The composition local holding the current windowsizeclass.
  */
 @OptIn(ExperimentalMaterial3WindowSizeClassApi::class)
-public val LocalWindowSizeClass: ProvidableCompositionLocal<WindowSizeClass> = staticCompositionLocalOf {
-    WindowSizeClass.calculateFromSize(DefaultSize)
-}
+public val LocalWindowSizeClass: ProvidableCompositionLocal<WindowSizeClass> =
+    staticCompositionLocalOf {
+        WindowSizeClass.calculateFromSize(DefaultSize)
+    }

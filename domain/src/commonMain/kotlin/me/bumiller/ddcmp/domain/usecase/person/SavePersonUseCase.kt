@@ -6,7 +6,6 @@ import me.bumiller.ddcmp.domain.infrastructure.TagRepository
 import me.bumiller.ddcmp.domain.model.dream.Person
 import me.bumiller.ddcmp.domain.model.dream.Tag
 import me.bumiller.ddcmp.domain.usecase.meta.UseCase
-import kotlin.time.ExperimentalTime
 
 public class SavePersonUseCase(
     private val personRepo: PersonRepository,
@@ -15,7 +14,7 @@ public class SavePersonUseCase(
 
     override suspend fun invoke(i: I): Person {
         val person = personRepo.save(i.person).let {
-            if(it == -1L) i.person
+            if (it == -1L) i.person
             else i.person.copy(id = it)
         }
 

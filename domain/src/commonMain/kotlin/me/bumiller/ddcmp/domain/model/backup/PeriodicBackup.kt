@@ -23,4 +23,4 @@ public data class PeriodicBackup(
      */
     val export: ExportResult
 
-): Unique, Trackable
+) : Unique, Trackable

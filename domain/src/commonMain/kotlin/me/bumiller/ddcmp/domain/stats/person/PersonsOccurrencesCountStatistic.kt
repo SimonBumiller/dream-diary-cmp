@@ -31,13 +31,13 @@ public class PersonsOccurrencesCountStatistic(
             }
         }
 
-        if(persons.size < 3) return null
+        if (persons.size < 3) return null
 
         return persons
             .map { (person, count) -> PersonWithCount(person.person, count) }
             .sortedByDescending(PersonWithCount::count)
             .let { persons ->
-                if(input.pickTop == null) persons
+                if (input.pickTop == null) persons
                 else persons.take(input.pickTop)
             }
     }

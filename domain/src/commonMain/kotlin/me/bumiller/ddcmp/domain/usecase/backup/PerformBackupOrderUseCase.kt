@@ -28,7 +28,7 @@ public class PerformBackupOrderUseCase(
     private val export: ExportUseCase,
     private val exportLogRepo: ExportLogRepository,
     private val directoryTruncator: DirectoryTruncator
-): UseCase<I, Boolean> {
+) : UseCase<I, Boolean> {
 
     override suspend fun invoke(i: I): Boolean {
         val startTimestamp = Clock.System.now()
@@ -40,9 +40,10 @@ public class PerformBackupOrderUseCase(
 
         // Creating the backup and getting the export result.
         val exportResultId = createExportResult(order, startTimestamp)
-        val exportResult = getExportLog(exportResultId) ?: error("Export log for just finished export not found.")
+        val exportResult =
+            getExportLog(exportResultId) ?: error("Export log for just finished export not found.")
 
-        if(order.keepLast != null) {
+        if (order.keepLast != null) {
             directoryTruncator.ensureMaxFileCount(order.destinationAsFile(), order.keepLast)
         }
 
@@ -61,7 +62,7 @@ public class PerformBackupOrderUseCase(
         val backupDirectory = order.destinationAsFile()
         val backupFileName = order.createBackupFileName(Clock.System.now())
 
-        if(backupDirectory.exists()) {
+        if (backupDirectory.exists()) {
             val backupOutputFile = order.destinationAsFile().createChildFile(backupFileName)
 
             // Reconstructing the export options for the export.

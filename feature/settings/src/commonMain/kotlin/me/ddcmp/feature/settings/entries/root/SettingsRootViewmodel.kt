@@ -3,9 +3,9 @@ package me.ddcmp.feature.settings.entries.root
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import me.bumiller.ddcmp.domain.model.dream.Confidentiality
 import me.bumiller.ddcmp.domain.model.settings.ColorMode
 import me.bumiller.ddcmp.domain.model.settings.ColorTheme
-import me.bumiller.ddcmp.domain.model.dream.Confidentiality
 import me.bumiller.ddcmp.domain.model.settings.Settings
 import me.bumiller.ddcmp.domain.usecase.backup.GetBackupOrderUseCase
 import me.bumiller.ddcmp.domain.usecase.settings.GetSettingsUseCase
@@ -55,19 +55,30 @@ internal class SettingsRootViewmodel(
             updateSettings { copy(colorMode = event.mode) }
             updateUiState<UiState> { it.copy(showColorModeDropdown = false) }
         }
+
         is UiEvent.ChangeColorTheme -> updateSettings { copy(colorTheme = event.theme) }
         is UiEvent.ChangeDefaultConfidentiality -> {
             updateSettings { copy(defaultConfidentiality = event.confidentiality) }
             updateUiState<UiState> { it.copy(showDefaultConfidentialityDropdown = false) }
         }
+
         UiEvent.ClickBackButton -> fireEvent(NavigateBack)
         UiEvent.ClickColorMode -> updateUiState<UiState> { it.copy(showColorModeDropdown = !it.showColorModeDropdown) }
-        UiEvent.ClickDefaultConfidentiality -> updateUiState<UiState> { it.copy(showDefaultConfidentialityDropdown = !it.showDefaultConfidentialityDropdown) }
+        UiEvent.ClickDefaultConfidentiality -> updateUiState<UiState> {
+            it.copy(
+                showDefaultConfidentialityDropdown = !it.showDefaultConfidentialityDropdown
+            )
+        }
+
         UiEvent.ClickExport -> fireEvent(ViewModelEvent.NavigateToExport)
         UiEvent.ClickImport -> fireEvent(ViewModelEvent.NavigateToImport)
         UiEvent.ClickBackup -> {
-            if(activeOrderId == -1L) fireEvent(ViewModelEvent.NavigateToOrderConfig)
-            else if(activeOrderId != null) fireEvent(ViewModelEvent.NavigateToOrderDetail(activeOrderId!!))
+            if (activeOrderId == -1L) fireEvent(ViewModelEvent.NavigateToOrderConfig)
+            else if (activeOrderId != null) fireEvent(
+                ViewModelEvent.NavigateToOrderDetail(
+                    activeOrderId!!
+                )
+            )
             else Unit
         }
     }
@@ -95,7 +106,7 @@ internal class SettingsRootViewmodel(
         data object NavigateToImport : ViewModelEvent
         data object NavigateToExport : ViewModelEvent
         data object NavigateToOrderConfig : ViewModelEvent
-        data class NavigateToOrderDetail(val id: Long): ViewModelEvent
+        data class NavigateToOrderDetail(val id: Long) : ViewModelEvent
     }
 
 }

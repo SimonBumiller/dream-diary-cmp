@@ -35,6 +35,7 @@ public fun NavGraphBuilder.io(
                     true -> {
                         navController.popBackStack<IORoutes.ExportConfig>(inclusive = true)
                     }
+
                     false -> navController.popBackStack()
                 }
             }

@@ -211,7 +211,7 @@ private fun IoSection(
             }
         )
 
-        if(PlatformFeatures.supportsPeriodicBackups) {
+        if (PlatformFeatures.supportsPeriodicBackups) {
             ListItem(
                 modifier = Modifier.clickable {
                     onEvent(UiEvent.ClickBackup)

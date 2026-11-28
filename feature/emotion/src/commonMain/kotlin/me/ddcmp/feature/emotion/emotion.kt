@@ -3,9 +3,9 @@ package me.ddcmp.feature.emotion
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import me.ddcmp.feature.emotion.navigation.EmotionRoutes
 import me.ddcmp.feature.emotion.entries.emotionadd.EmotionAddEntry
 import me.ddcmp.feature.emotion.entries.emotionlist.EmotionListEntry
+import me.ddcmp.feature.emotion.navigation.EmotionRoutes
 
 /**
  * Navigates to the emotion list route.

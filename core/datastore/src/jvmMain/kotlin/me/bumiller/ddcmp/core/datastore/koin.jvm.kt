@@ -6,7 +6,6 @@ import io.github.vinceglb.filekit.PlatformFile
 import me.bumiller.ddcmp.common.dataDirectory
 import okio.Path.Companion.toOkioPath
 import org.koin.core.scope.Scope
-import java.nio.file.Path
 
 private const val DatastoreDirectoryName = "datastore"
 

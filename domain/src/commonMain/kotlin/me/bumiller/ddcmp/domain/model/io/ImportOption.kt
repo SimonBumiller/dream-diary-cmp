@@ -1,7 +1,6 @@
 package me.bumiller.ddcmp.domain.model.io
 
 import kotlinx.datetime.TimeZone
-import me.bumiller.ddcmp.domain.model.io.IOFileType
 
 public sealed interface ImportOption {
 
@@ -50,7 +49,7 @@ public sealed interface ImportOption {
 
         override val transferFavorites: Boolean
 
-    ): ImportOption {
+    ) : ImportOption {
 
         override val backupFileExtension: String = "zip"
 

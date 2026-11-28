@@ -7,7 +7,7 @@ import me.bumiller.ddcmp.domain.model.dream.Tag
 /**
  * Repository for tags.
  */
-public interface TagRepository: Repository<Tag> {
+public interface TagRepository : Repository<Tag> {
 
     /**
      * Gets all tags applied to a specific dream.

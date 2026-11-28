@@ -1,12 +1,11 @@
 package me.bumiller.ddcmp.domain.model.meta
 
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
  * Models an editable instance that can be edited on a specific point in time.
  */
-public interface Editable: Trackable {
+public interface Editable : Trackable {
 
     /**
      * The edit timestamp.

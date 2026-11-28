@@ -9,7 +9,6 @@ import me.bumiller.ddcmp.domain.stats.dream.global.DreamStreakStatistic.I
 import me.bumiller.ddcmp.domain.stats.dream.global.DreamStreakStatistic.StreakStatistic
 import me.bumiller.ddcmp.domain.stats.dream.global.base.DreamListBasedStatistic
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
-import kotlin.time.ExperimentalTime
 
 /**
  * Statistical usecase that reports on the longest and current streak of dreams, i.e. consecutive days on which dreams have been entered.
@@ -34,8 +33,8 @@ public class DreamStreakStatistic(
             .toList()
 
         val longestStreak = dates.longestConsecutive()
-        val currentStreak =  if(input.referenceDay !in input.dateRange) emptyList()
-            else dates.currentConsecutive(input.referenceDay)
+        val currentStreak = if (input.referenceDay !in input.dateRange) emptyList()
+        else dates.currentConsecutive(input.referenceDay)
 
         if (longestStreak.isEmpty())
             return null

@@ -3,7 +3,6 @@ package me.bumiller.ddcmp.domain.model.emotion
 import me.bumiller.ddcmp.domain.model.meta.Editable
 import me.bumiller.ddcmp.domain.model.meta.Searchable
 import me.bumiller.ddcmp.domain.model.meta.Unique
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**

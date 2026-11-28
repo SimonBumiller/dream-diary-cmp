@@ -1,7 +1,6 @@
 package me.bumiller.ddcmp.domain.usecase.attachment
 
 import kotlinx.io.RawSource
-import kotlinx.io.Source
 import me.bumiller.ddcmp.domain.infrastructure.AttachmentMetaRepository
 import me.bumiller.ddcmp.domain.io.AttachmentStorage
 import me.bumiller.ddcmp.domain.model.attachment.AttachmentMeta
@@ -15,7 +14,7 @@ import kotlin.time.Clock
 public class AddAttachmentUseCase(
     private val attachmentMetaRepo: AttachmentMetaRepository,
     private val attachmentStorage: AttachmentStorage
-): UseCase<I, AttachmentMeta> {
+) : UseCase<I, AttachmentMeta> {
 
     override suspend fun invoke(i: I): AttachmentMeta {
         // Create initial meta, id and file size are temporary

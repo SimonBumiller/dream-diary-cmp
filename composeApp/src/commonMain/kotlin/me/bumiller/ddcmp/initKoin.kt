@@ -35,7 +35,8 @@ public fun initKoin(config: KoinApplication.() -> Unit = {}) {
     startKoin {
         config()
 
-        modules(app, database, datastore, domain, onboarding, home, import, io, statistics,
+        modules(
+            app, database, datastore, domain, onboarding, home, import, io, statistics,
             settings, work, dream, person, tag, emotion
         )
     }

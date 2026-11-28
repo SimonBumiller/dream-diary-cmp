@@ -6,7 +6,6 @@ import me.bumiller.ddcmp.domain.infrastructure.DreamRepository
 import me.bumiller.ddcmp.domain.model.dream.Dream
 import me.bumiller.ddcmp.domain.usecase.dream.DreamDatesUseCase.O
 import me.bumiller.ddcmp.domain.usecase.meta.FlowUseCase
-import kotlin.time.ExperimentalTime
 
 public class DreamDatesUseCase(
     private val repo: DreamRepository
@@ -17,7 +16,7 @@ public class DreamDatesUseCase(
             val first = dreams.minByOrNull { it.dreamt }
             val last = dreams.maxByOrNull { it.dreamt }
 
-            if(first != null && last != null) O(first, last)
+            if (first != null && last != null) O(first, last)
             else null
         }
 

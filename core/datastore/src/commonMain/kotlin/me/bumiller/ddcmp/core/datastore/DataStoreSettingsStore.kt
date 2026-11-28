@@ -52,7 +52,9 @@ internal class DataStoreSettingsStore(private val dataStore: DataStore<Preferenc
         if (string == null) null
         else try {
             DatePeriod.parse(string)
-        } catch(_: IllegalArgumentException) { null }
+        } catch (_: IllegalArgumentException) {
+            null
+        }
 
     // 4. Save settings
     override suspend fun save(settings: Settings) {

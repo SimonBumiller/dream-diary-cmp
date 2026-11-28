@@ -73,9 +73,9 @@ import me.bumiller.ddcmp.ui.common.layout.TopBarWithProgressIndicator
 import me.bumiller.ddcmp.ui.common.plus
 import me.bumiller.ddcmp.ui.diagram.histogram.Histogram
 import me.bumiller.ddcmp.ui.diagram.histogram.HistogramLabelStyle
-import me.ddcmp.feature.stats.components.StreakDashboard
 import me.bumiller.ddcmp.ui.diagram.histogram.TimeFrequencyTooltip
 import me.bumiller.ddcmp.ui.diagram.histogram.WeekdayFrequencyTooltip
+import me.ddcmp.feature.stats.components.StreakDashboard
 import me.ddcmp.feature.stats.components.WeeklyAverageDashboard
 import me.ddcmp.feature.stats.domain.DateRangeViewModel
 import me.ddcmp.feature.stats.entries.dreamglobal.DreamGlobalViewModel.UiEvent
@@ -102,7 +102,15 @@ internal fun DreamGlobal(
         val dateRangeState by vm.dateRangeState.collectAsStateWithLifecycle()
         val topOccurringPersons by vm.topOccurringPersons.collectAsStateWithLifecycle()
 
-        DreamGlobal(timeFrequency, weekdayFrequency, weeklyFrequency, streakStatistic, dateRangeState, topOccurringPersons, vm::onEvent)
+        DreamGlobal(
+            timeFrequency,
+            weekdayFrequency,
+            weeklyFrequency,
+            streakStatistic,
+            dateRangeState,
+            topOccurringPersons,
+            vm::onEvent
+        )
     }
 }
 
@@ -125,7 +133,7 @@ private fun DreamGlobal(
         topOccurringPersons
     ).any { it == null }
 
-    if(dateRangeState.showDateRangeDialog) {
+    if (dateRangeState.showDateRangeDialog) {
         DateRangeDialog(
             modifier = Modifier,
             onDismiss = { onEvent(UiEvent.ToggleDateRangeDialogVisibility) },

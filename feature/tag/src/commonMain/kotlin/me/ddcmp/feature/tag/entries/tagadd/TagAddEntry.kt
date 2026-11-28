@@ -74,8 +74,8 @@ private fun TagAddEntry(
             dismissOnClickOutside = false
         ),
         title = {
-            val msg = if(isAdd) Res.string.tag_add_title_add
-                else Res.string.tag_add_title_edit
+            val msg = if (isAdd) Res.string.tag_add_title_add
+            else Res.string.tag_add_title_edit
             Row(
                 modifier = Modifier
                     .fillMaxWidth(),
@@ -88,7 +88,7 @@ private fun TagAddEntry(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    if(!isAdd) {
+                    if (!isAdd) {
                         IconButton(
                             onClick = { onEvent(UiEvent.ClickDelete) }
                         ) {
@@ -146,8 +146,8 @@ private fun TagAddEntry(
                 onClick = { onEvent(UiEvent.Save) },
                 enabled = canSave
             ) {
-                val msg = if(isAdd) Res.string.tag_add_confirm_label_add
-                    else Res.string.tag_add_confirm_label_edit
+                val msg = if (isAdd) Res.string.tag_add_confirm_label_add
+                else Res.string.tag_add_confirm_label_edit
                 Text(stringResource(msg))
             }
         },

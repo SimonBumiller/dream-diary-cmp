@@ -9,7 +9,7 @@ import org.jetbrains.compose.resources.StringResource
 
 internal enum class OrderConfigWizardSteps(
     override val nameRes: StringResource
-): WizardStep {
+) : WizardStep {
 
     Storage(Res.string.order_config_storage_label),
 

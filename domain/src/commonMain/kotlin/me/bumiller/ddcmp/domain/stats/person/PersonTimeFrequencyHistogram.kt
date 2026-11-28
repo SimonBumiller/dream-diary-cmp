@@ -8,7 +8,6 @@ import kotlinx.datetime.toLocalDateTime
 import me.bumiller.ddcmp.domain.stats.dream.global.base.DreamFrequencyHistogramStatistic
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /**
  * A statistical usecase that calculates a histogram (time vs person frequency) for a specified date range and person.
@@ -47,10 +46,14 @@ public class PersonTimeFrequencyHistogram(
         return bucketStarts to bucketSize
     }
 
-    override suspend fun findBucketFor(dream: AllDreamUseCase.O, buckets: List<LocalDate>, input: Long): LocalDate? {
+    override suspend fun findBucketFor(
+        dream: AllDreamUseCase.O,
+        buckets: List<LocalDate>,
+        input: Long
+    ): LocalDate? {
         val personInDream = dream.persons.any { it.person.id == input }
 
-        if(!personInDream) return null
+        if (!personInDream) return null
 
         val dreamDate = dream.dream.dreamt
             .toLocalDateTime(timeZone)

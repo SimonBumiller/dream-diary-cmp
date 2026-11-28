@@ -8,7 +8,6 @@ import me.bumiller.ddcmp.domain.model.stats.RelativeRelation
 import me.bumiller.ddcmp.domain.model.stats.Stat
 import me.bumiller.ddcmp.domain.stats.dream.global.base.DreamListBasedStatistic
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
-import kotlin.time.ExperimentalTime
 
 /**
  * Statistical use-case to calculate weekly averages over different timespans.
@@ -26,7 +25,7 @@ public class DreamWeeklyFrequencyStatistic(
         dreams: List<AllDreamUseCase.O>,
         actualRange: ClosedRange<LocalDate>
     ): WeeklyFrequency? {
-        if(input.referenceDay !in input.dateRange) return null
+        if (input.referenceDay !in input.dateRange) return null
 
         val epochDays =
             dreams.map { it.dream.dreamt }
@@ -39,7 +38,8 @@ public class DreamWeeklyFrequencyStatistic(
 
         val overall =
             calculateWeeklyAverage(epochDays, firstEpochDay, null, input.referenceDay.toEpochDays())
-        val lastSevenDays = calculateLastSevenDays(epochDays, input.referenceDay.toEpochDays()).toFloat()
+        val lastSevenDays =
+            calculateLastSevenDays(epochDays, input.referenceDay.toEpochDays()).toFloat()
         val lastThirtyDays = calculateWeeklyAverage(
             epochDays,
             firstEpochDay,
@@ -55,7 +55,7 @@ public class DreamWeeklyFrequencyStatistic(
 
         val overallDaySpan = input.referenceDay.toEpochDays() - firstEpochDay
 
-        return if(overallDaySpan < 7) null
+        return if (overallDaySpan < 7) null
         else WeeklyFrequency(
             overallAverage = overall!!,
             lastSevenDays = lastSevenDays,
@@ -69,8 +69,8 @@ public class DreamWeeklyFrequencyStatistic(
         overall: Float,
         lastSevenDays: Float
     ) = (lastSevenDays / overall).let {
-        if(it <= 0.85F) RelativeRelation.BelowAverage
-        else if(it <= 1.15F) RelativeRelation.Average
+        if (it <= 0.85F) RelativeRelation.BelowAverage
+        else if (it <= 1.15F) RelativeRelation.Average
         else RelativeRelation.AboveAverage
     }
 
@@ -87,7 +87,7 @@ public class DreamWeeklyFrequencyStatistic(
         rangeStartEpochDay: Long?,
         endEpochDay: Long
     ): Float? {
-        if(rangeStartEpochDay != null && rangeStartEpochDay < firstEpochDate)
+        if (rangeStartEpochDay != null && rangeStartEpochDay < firstEpochDate)
             return null
 
         // If we have no range set, we use the first dreams day as the start day.

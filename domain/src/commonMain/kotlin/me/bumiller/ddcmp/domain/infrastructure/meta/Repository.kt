@@ -6,7 +6,7 @@ import me.bumiller.ddcmp.domain.model.meta.Unique
 /**
  * Base repository for unique objects.
  */
-public interface Repository<T: Unique> {
+public interface Repository<T : Unique> {
 
     /**
      * Flow that holds all objects.

@@ -12,18 +12,18 @@ internal sealed class SettingsRoutes {
      * The root settings page.
      */
     @Serializable
-    internal data object Root: SettingsRoutes()
+    internal data object Root : SettingsRoutes()
 
     /**
      * The backup order configuration screen.
      */
     @Serializable
-    internal data object OrderConfig: SettingsRoutes()
+    internal data object OrderConfig : SettingsRoutes()
 
     /**
      * The screen for viewing orders in detail.
      */
     @Serializable
-    internal data class OrderDetail(val id: Long): SettingsRoutes()
+    internal data class OrderDetail(val id: Long) : SettingsRoutes()
 
 }

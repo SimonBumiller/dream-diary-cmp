@@ -49,7 +49,10 @@ public open class AllPersonUseCase(
     private fun List<O>.applySort(i: I) =
         sortedWith { one, two ->
             when (i.sortMode) {
-                SortMode.PersonSort.Name -> String.CASE_INSENSITIVE_ORDER.compare(one.person.name, two.person.name)
+                SortMode.PersonSort.Name -> String.CASE_INSENSITIVE_ORDER.compare(
+                    one.person.name,
+                    two.person.name
+                )
             }
         }.let {
             if (i.sortDirection == SortDirection.Descending) it.reversed()

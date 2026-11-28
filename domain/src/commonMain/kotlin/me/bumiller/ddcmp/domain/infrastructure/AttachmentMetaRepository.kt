@@ -7,7 +7,7 @@ import me.bumiller.ddcmp.domain.model.attachment.AttachmentMeta
 /**
  * Repository for attachments.
  */
-public interface AttachmentMetaRepository: Repository<AttachmentMeta> {
+public interface AttachmentMetaRepository : Repository<AttachmentMeta> {
 
     /**
      * Gets all attachment-metas for a dream.

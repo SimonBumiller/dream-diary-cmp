@@ -1,7 +1,6 @@
 package me.bumiller.ddcmp.domain.usecase.backup
 
 import kotlinx.coroutines.flow.first
-import me.bumiller.ddcmp.domain.infrastructure.BackupScheduler
 import me.bumiller.ddcmp.domain.infrastructure.PeriodicBackupOrderRepository
 import me.bumiller.ddcmp.domain.model.backup.BackupDestination
 import me.bumiller.ddcmp.domain.model.backup.PeriodicBackupOrder

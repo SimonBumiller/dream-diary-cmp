@@ -210,7 +210,7 @@ import androidx.compose.ui.unit.dp
 public val sync_saved_locally: ImageVector
     get() {
         if (_MaterialSymbolsSyncSavedLocally != null) return _MaterialSymbolsSyncSavedLocally!!
-        
+
         _MaterialSymbolsSyncSavedLocally = ImageVector.Builder(
             name = "sync_saved_locally",
             defaultWidth = 24.dp,
@@ -274,7 +274,7 @@ public val sync_saved_locally: ImageVector
                 close()
             }
         }.build()
-        
+
         return _MaterialSymbolsSyncSavedLocally!!
     }
 

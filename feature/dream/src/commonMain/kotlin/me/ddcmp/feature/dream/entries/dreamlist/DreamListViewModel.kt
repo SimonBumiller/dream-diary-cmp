@@ -13,7 +13,6 @@ import me.bumiller.ddcmp.ui.common.UIE
 import me.bumiller.ddcmp.ui.common.VME
 import me.ddcmp.feature.dream.entries.dreamlist.DreamListViewModel.ViewModelEvent.GoToAddDream
 import me.ddcmp.feature.dream.entries.dreamlist.DreamListViewModel.ViewModelEvent.GoToDreamDetail
-import kotlin.time.ExperimentalTime
 
 internal class DreamListViewModel(
 
@@ -66,7 +65,13 @@ internal class DreamListViewModel(
             }
         }
 
-        is UiEvent.ClickDream -> fireEvent(GoToDreamDetail(event.dream.id, event.dream.confidentiality.locked))
+        is UiEvent.ClickDream -> fireEvent(
+            GoToDreamDetail(
+                event.dream.id,
+                event.dream.confidentiality.locked
+            )
+        )
+
         UiEvent.AddDream -> fireEvent(GoToAddDream)
         UiEvent.GoBack -> fireEvent(ViewModelEvent.GoBack)
     }

@@ -9,9 +9,10 @@ import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
  */
 public class PersonInfluencingEmotionsStatistic(
     allDreams: AllDreamUseCase
-): DreamConditionalOccurrenceStatistic<Long, Emotion>(allDreams) {
+) : DreamConditionalOccurrenceStatistic<Long, Emotion>(allDreams) {
 
-    override fun AllDreamUseCase.O.isRequirementMet(input: Long): Boolean = persons.any { it.person.id == input }
+    override fun AllDreamUseCase.O.isRequirementMet(input: Long): Boolean =
+        persons.any { it.person.id == input }
 
     override fun AllDreamUseCase.O.getAttributes(input: Long): List<Emotion> = emotions
 }

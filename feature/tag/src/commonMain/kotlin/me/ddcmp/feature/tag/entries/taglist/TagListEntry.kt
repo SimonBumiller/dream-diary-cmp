@@ -60,7 +60,7 @@ internal fun TagListEntry(
         val personTags by vm.tagsPerson.collectAsStateWithLifecycle()
         val dreamTags by vm.tagsDream.collectAsStateWithLifecycle()
 
-        if(personTags != null && dreamTags != null) {
+        if (personTags != null && dreamTags != null) {
             TagListEntry(personTags!!, dreamTags!!, vm::onEvent)
         }
     }
@@ -112,7 +112,7 @@ private fun TagListEntry(
                 )
             }
 
-            if(!bothEmpty) {
+            if (!bothEmpty) {
                 Text(
                     modifier = Modifier
                         .align(Alignment.End),
@@ -121,7 +121,7 @@ private fun TagListEntry(
                 )
             }
 
-            if(personTags.isNotEmpty()) {
+            if (personTags.isNotEmpty()) {
                 TagList(
                     title = stringResource(Res.string.tag_list_target_person),
                     tags = personTags,
@@ -129,7 +129,7 @@ private fun TagListEntry(
                 )
             }
 
-            if(dreamTags.isNotEmpty()) {
+            if (dreamTags.isNotEmpty()) {
                 TagList(
                     title = stringResource(Res.string.tag_list_target_dream),
                     tags = dreamTags,

@@ -6,7 +6,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import me.bumiller.ddcmp.domain.stats.dream.global.base.DreamFrequencyHistogramStatistic
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
-import kotlin.time.ExperimentalTime
 
 /**
  * A statistical usecase that calculates a histogram (day-of-the-week vs dream frequency) for a specified date range.

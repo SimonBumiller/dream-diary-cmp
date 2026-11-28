@@ -103,7 +103,7 @@ private fun OrderDetailEntry(
     onEvent: (UiEvent) -> Unit
 ) {
     val recentFailure = orderBackups.mostRecentBackup?.export as? ExportResult.Failure
-    if(recentFailure != null && uiState.recentBackupErrorDialogVisible) {
+    if (recentFailure != null && uiState.recentBackupErrorDialogVisible) {
         ExportFailureDialog(
             exportFailure = recentFailure,
             onDismissRequest = { onEvent(UiEvent.ToggleRecentBackupErrorDialog) }

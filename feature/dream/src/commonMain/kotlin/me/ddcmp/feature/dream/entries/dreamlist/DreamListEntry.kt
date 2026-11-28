@@ -36,12 +36,12 @@ import me.bumiller.ddcmp.domain.model.meta.SortMode.DreamSort
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
 import me.bumiller.ddcmp.ui.common.ViewModelScope
 import me.bumiller.ddcmp.ui.common.component.BackIconButton
+import me.bumiller.ddcmp.ui.common.component.DreamLazyColumn
 import me.bumiller.ddcmp.ui.common.layout.AppBarAction
 import me.bumiller.ddcmp.ui.common.layout.AppBarActions
 import me.bumiller.ddcmp.ui.common.layout.TopBarWithProgressIndicator
 import me.bumiller.ddcmp.ui.common.plus
 import me.bumiller.ddcmp.ui.common.translation.translateName
-import me.bumiller.ddcmp.ui.common.component.DreamLazyColumn
 import me.ddcmp.feature.dream.entries.dreamlist.DreamListViewModel.UiEvent
 import me.ddcmp.feature.dream.entries.dreamlist.DreamListViewModel.ViewModelEvent
 import me.ddcmp.feature.dream.entries.dreamlist.DreamListViewModel.ViewModelEvent.GoToAddDream

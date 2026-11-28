@@ -14,7 +14,7 @@ public class CancelBackupOrdersUseCase(
     private val getOrder: GetBackupOrderUseCase,
     private val orderRepo: PeriodicBackupOrderRepository,
     private val backupScheduler: BackupScheduler
-): UseCase<Unit, Boolean> {
+) : UseCase<Unit, Boolean> {
 
     override suspend fun invoke(i: Unit): Boolean {
         val query = GetBackupOrderUseCase.I(id = null, active = true)
@@ -25,7 +25,7 @@ public class CancelBackupOrdersUseCase(
 
         var dirty = false
 
-        if(existsActiveOrder) {
+        if (existsActiveOrder) {
             dirty = true
             val deactivatedOrder = order.copy(
                 active = false
@@ -33,12 +33,12 @@ public class CancelBackupOrdersUseCase(
             orderRepo.save(deactivatedOrder)
         }
 
-        if(isBackupRunning) {
+        if (isBackupRunning) {
             dirty = true
             backupScheduler.cancelAll()
         }
 
-        if(existsActiveOrder != isBackupRunning) {
+        if (existsActiveOrder != isBackupRunning) {
             println("WARNING: Active order and backup scheduled was out of sync!")
         }
 

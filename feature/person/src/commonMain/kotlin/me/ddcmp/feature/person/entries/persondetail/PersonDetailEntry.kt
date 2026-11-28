@@ -84,12 +84,12 @@ import me.bumiller.ddcmp.ui.common.plus
 import me.bumiller.ddcmp.ui.common.style.DisabledContent
 import me.bumiller.ddcmp.ui.diagram.histogram.Histogram
 import me.bumiller.ddcmp.ui.diagram.histogram.HistogramLabelStyle
+import me.bumiller.ddcmp.ui.diagram.histogram.TimeFrequencyTooltip
 import me.ddcmp.feature.person.entries.persondetail.PersonDetailViewModel.UiEvent
 import me.ddcmp.feature.person.entries.persondetail.PersonDetailViewModel.UiEvent.ChangeTab
 import me.ddcmp.feature.person.entries.persondetail.PersonDetailViewModel.UiEvent.GoBack
 import me.ddcmp.feature.person.entries.persondetail.PersonDetailViewModel.UiState
 import me.ddcmp.feature.person.entries.persondetail.PersonDetailViewModel.ViewModelEvent
-import me.bumiller.ddcmp.ui.diagram.histogram.TimeFrequencyTooltip
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 

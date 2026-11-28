@@ -16,7 +16,7 @@ import kotlin.jvm.JvmName
 internal class PeriodicBackupOrderRepository(
     private val orderDao: PeriodicBackupOrderDao,
     private val backupDestinationDao: BackupDestinationDao
-): PeriodicBackupOrderRepository {
+) : PeriodicBackupOrderRepository {
 
     @JvmName("mapToModelList")
     fun Flow<List<PeriodicBackupOrderEntity.Aggregate>>.mapToModel() =
@@ -45,7 +45,7 @@ internal class PeriodicBackupOrderRepository(
             .first()
             .let { destinationEntity ->
                 // If the destination is new, we also save it to prevent foreign key constraint issues.
-                if(destinationEntity == null) {
+                if (destinationEntity == null) {
                     val mappedDestination = PlatformMapping.backupDestination(t.destination)
                     backupDestinationDao.upsert(mappedDestination)
                 } else destinationEntity.id

@@ -25,8 +25,8 @@ import me.ddcmp.feature.tag.tag
  * Navigates to the overview route.
  */
 public fun NavController.navigateToOverview(isOverviewLocked: Boolean): Unit =
-    if(isOverviewLocked) navigateSecured(HomeRoutes.OverviewLocked)
-else navigate(HomeRoutes.Overview)
+    if (isOverviewLocked) navigateSecured(HomeRoutes.OverviewLocked)
+    else navigate(HomeRoutes.Overview)
 
 /**
  * Adds the home destinations to the navigation graph.

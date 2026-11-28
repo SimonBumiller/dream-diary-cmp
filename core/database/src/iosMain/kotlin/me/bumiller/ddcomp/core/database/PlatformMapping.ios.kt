@@ -22,17 +22,18 @@ internal actual object PlatformMapping {
 
     actual object Reverse {
 
-        actual fun backupDestination(entity: BackupDestinationEntity): BackupDestination = entity.run {
-            val isLocalUri = localIosUri != null
+        actual fun backupDestination(entity: BackupDestinationEntity): BackupDestination =
+            entity.run {
+                val isLocalUri = localIosUri != null
 
-            if(isLocalUri) BackupDestination.LocalDirectory(
-                id = id,
-                created = created,
-                directory = PlatformFile(NSURL(fileURLWithPath = localIosUri))
-            )
+                if (isLocalUri) BackupDestination.LocalDirectory(
+                    id = id,
+                    created = created,
+                    directory = PlatformFile(NSURL(fileURLWithPath = localIosUri))
+                )
 
-            error("No other backup destination candidate found.")
-        }
+                error("No other backup destination candidate found.")
+            }
 
     }
 }

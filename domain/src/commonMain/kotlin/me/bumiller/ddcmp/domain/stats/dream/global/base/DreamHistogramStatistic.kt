@@ -36,7 +36,11 @@ public abstract class DreamHistogramStatistic<I, Bucket, BucketSize, BucketValue
      * @param dream The dream for which the bucket should be determined.
      * @return The bucket of the dream, or null if the dream doesn't belong in any bucket.
      */
-    protected abstract suspend fun findBucketFor(dream: AllDreamUseCase.O, buckets: List<Bucket>, input: I): Bucket?
+    protected abstract suspend fun findBucketFor(
+        dream: AllDreamUseCase.O,
+        buckets: List<Bucket>,
+        input: I
+    ): Bucket?
 
     /**
      * Finds the value of the dream.
@@ -61,11 +65,11 @@ public abstract class DreamHistogramStatistic<I, Bucket, BucketSize, BucketValue
     ): Histogram<Bucket, BucketSize, BucketValue>? {
         val (buckets, bucketSize) = createMetadata(input, actualRange, dreams) ?: return null
 
-        if(buckets.size < minBucketCount) return null
+        if (buckets.size < minBucketCount) return null
 
         val dreamsWithBuckets = dreams.mapNotNull {
             val bucket = findBucketFor(it, buckets, input)
-            if(bucket == null) null
+            if (bucket == null) null
             else it to (bucket as Bucket)
         }
             .toMap()

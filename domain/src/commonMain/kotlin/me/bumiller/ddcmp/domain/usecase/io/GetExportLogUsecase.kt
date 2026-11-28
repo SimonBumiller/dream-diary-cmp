@@ -7,7 +7,6 @@ import me.bumiller.ddcmp.domain.usecase.meta.UseCase
 
 public class GetExportLogUsecase(
     private val exportLogRepository: ExportLogRepository
-): UseCase<Long, ExportResult?> {
-    override suspend fun invoke(i: Long): ExportResult?
-        = exportLogRepository.id(i).first()
+) : UseCase<Long, ExportResult?> {
+    override suspend fun invoke(i: Long): ExportResult? = exportLogRepository.id(i).first()
 }

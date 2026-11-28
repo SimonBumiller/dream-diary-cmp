@@ -43,7 +43,7 @@ internal fun WeeklyAverageDashboard(
             color = MaterialTheme.colorScheme.secondary
         )
 
-        if(weeklyStats.lastThirtyDays is Stat.Present) {
+        if (weeklyStats.lastThirtyDays is Stat.Present) {
             val value = (weeklyStats.lastThirtyDays as Stat.Present<Float>).stat
             AverageDisplay(
                 value = value,
@@ -52,7 +52,7 @@ internal fun WeeklyAverageDashboard(
             )
         }
 
-        if(weeklyStats.lastSixMonths is Stat.Present) {
+        if (weeklyStats.lastSixMonths is Stat.Present) {
             val value = (weeklyStats.lastSixMonths as Stat.Present<Float>).stat
             AverageDisplay(
                 modifier = Modifier

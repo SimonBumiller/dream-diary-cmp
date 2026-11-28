@@ -16,17 +16,17 @@ public sealed interface SortMode {
         public data object Dreamt : DreamSort
         public data object Confidentiality : DreamSort
         public data object AverageValence : DreamSort
-        public data object Length: DreamSort
-        public data object Clearness: DreamSort
-        public data object Intensity: DreamSort
+        public data object Length : DreamSort
+        public data object Clearness : DreamSort
+        public data object Intensity : DreamSort
     }
 
     /**
      * Sort modes for tags.
      */
     public sealed interface TagSort : SortMode {
-       public data object Color: TagSort
-        public data object Name: TagSort
+        public data object Color : TagSort
+        public data object Name : TagSort
     }
 
     /**

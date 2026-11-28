@@ -24,7 +24,6 @@ import me.bumiller.ddcmp.ui.common.VME
 import me.bumiller.ddcmp.ui.common.dialog.PickedDateRange
 import me.bumiller.ddcmp.ui.common.dialog.PreconfiguredDateRanges
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /**
  * Abstract class that models a ViewModel that also manages a date range ui state.

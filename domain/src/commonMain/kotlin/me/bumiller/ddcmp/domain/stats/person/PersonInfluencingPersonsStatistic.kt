@@ -10,10 +10,13 @@ import me.bumiller.ddcmp.domain.usecase.person.AllPersonUseCase
  */
 public class PersonInfluencingPersonsStatistic(
     allDreams: AllDreamUseCase
-): DreamConditionalOccurrenceStatistic<Long, Person>(allDreams) {
+) : DreamConditionalOccurrenceStatistic<Long, Person>(allDreams) {
 
-    override fun AllDreamUseCase.O.isRequirementMet(input: Long): Boolean = persons.any { it.person.id == input }
+    override fun AllDreamUseCase.O.isRequirementMet(input: Long): Boolean =
+        persons.any { it.person.id == input }
 
-    override fun AllDreamUseCase.O.getAttributes(input: Long): List<Person> = persons.filterNot { it.person.id == input }.map(
-        AllPersonUseCase.O::person)
+    override fun AllDreamUseCase.O.getAttributes(input: Long): List<Person> =
+        persons.filterNot { it.person.id == input }.map(
+            AllPersonUseCase.O::person
+        )
 }

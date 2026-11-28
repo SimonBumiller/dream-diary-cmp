@@ -28,7 +28,6 @@ import dream_diary_cmp.feature.person.generated.resources.personlist_empty_place
 import dream_diary_cmp.feature.person.generated.resources.personlist_title
 import me.bumiller.ddcmp.domain.usecase.person.AllPersonUseCase
 import me.bumiller.ddcmp.ui.common.ViewModelScope
-import me.bumiller.ddcmp.ui.common.component.AppInputChip
 import me.bumiller.ddcmp.ui.common.component.BackIconButton
 import me.bumiller.ddcmp.ui.common.component.PersonInputChip
 import me.bumiller.ddcmp.ui.common.layout.AppBarAction

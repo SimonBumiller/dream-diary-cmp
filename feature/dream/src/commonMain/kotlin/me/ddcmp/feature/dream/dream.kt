@@ -5,10 +5,10 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import me.bumiller.ddcmp.ui.common.biometric.navigateSecured
 import me.bumiller.ddcmp.ui.common.biometric.securableComposable
-import me.ddcmp.feature.dream.navigation.DreamRoutes
 import me.ddcmp.feature.dream.entries.dreamadd.DreamAddEntry
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailEntry
 import me.ddcmp.feature.dream.entries.dreamlist.DreamListEntry
+import me.ddcmp.feature.dream.navigation.DreamRoutes
 import me.ddcmp.feature.stats.navigateToDreamStats
 
 /**

@@ -9,7 +9,7 @@ import kotlin.jvm.JvmInline
 public value class Arousal(public val value: Float) {
 
     init {
-        if(value !in -1F..1F)
+        if (value !in -1F..1F)
             throw IllegalArgumentException("Emotional arousal must be in [-1, 1}.")
     }
 

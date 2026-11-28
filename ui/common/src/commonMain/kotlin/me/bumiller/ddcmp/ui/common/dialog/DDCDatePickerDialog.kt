@@ -18,7 +18,6 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 private fun selectablePolicy(now: Long): SelectableDates = object : SelectableDates {
@@ -48,7 +47,7 @@ public fun DDCDatePickerDialog(
             TextButton(
                 onClick = {
                     val selected = state.selectedDateMillis
-                    if(selected == null) onDismiss()
+                    if (selected == null) onDismiss()
                     else {
                         val instant = Instant.fromEpochMilliseconds(selected)
                         val date = instant.toLocalDateTime(TimeZone.currentSystemDefault()).date

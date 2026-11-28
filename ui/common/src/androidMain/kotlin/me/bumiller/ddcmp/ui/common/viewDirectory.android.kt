@@ -1,14 +1,13 @@
 package me.bumiller.ddcmp.ui.common
 
-import io.github.vinceglb.filekit.PlatformFile
-import org.koin.core.context.GlobalContext
-
 import android.content.Context
 import android.content.Intent
 import android.provider.DocumentsContract
 import androidx.core.content.FileProvider
 import io.github.vinceglb.filekit.AndroidFile
+import io.github.vinceglb.filekit.PlatformFile
 import me.bumiller.ddcmp.common.captureException
+import org.koin.core.context.GlobalContext
 
 public actual fun viewDirectory(file: PlatformFile): Boolean {
     val context = GlobalContext.get().get<Context>()
@@ -16,8 +15,13 @@ public actual fun viewDirectory(file: PlatformFile): Boolean {
     val fileUri = when (file.androidFile) {
         is AndroidFile.FileWrapper -> {
             val file = (file.androidFile as AndroidFile.FileWrapper).file
-            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file.parentFile)
+            FileProvider.getUriForFile(
+                context,
+                "${context.packageName}.fileprovider",
+                file.parentFile
+            )
         }
+
         is AndroidFile.UriWrapper -> (file.androidFile as AndroidFile.UriWrapper).uri
     }
 
@@ -32,7 +36,7 @@ public actual fun viewDirectory(file: PlatformFile): Boolean {
     return try {
         context.startActivity(intent)
         true
-    } catch(e: Exception) {
+    } catch (e: Exception) {
         e.printStackTrace()
         captureException(e)
         false

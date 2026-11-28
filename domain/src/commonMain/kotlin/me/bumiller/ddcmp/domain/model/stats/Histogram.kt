@@ -34,7 +34,7 @@ public data class Histogram<Bucket, BucketSize, Value : Number>(
 /**
  * Calculates the bucket a value lies in.
  */
-public fun <T: Comparable<T>> Histogram<T, *, Int>.bucketFor(value: T): T {
+public fun <T : Comparable<T>> Histogram<T, *, Int>.bucketFor(value: T): T {
     return dataMap
         .keys
         .sorted()

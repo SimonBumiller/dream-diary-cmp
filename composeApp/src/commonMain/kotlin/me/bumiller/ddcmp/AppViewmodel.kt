@@ -24,8 +24,8 @@ internal class AppViewmodel(
 
 ) : BaseViewModel<AppViewmodel.UiEvent, AppViewmodel.ViewModelEvent>() {
 
-    internal interface UiEvent: UIE
-    internal interface ViewModelEvent: VME
+    internal interface UiEvent : UIE
+    internal interface ViewModelEvent : VME
 
     private val _initialEntry = MutableStateFlow<Boolean?>(null)
     val doOnboarding = _initialEntry.asStateFlow()

@@ -1,9 +1,9 @@
 package me.ddcmp.feature.onboarding.entries.functional
 
 import kotlinx.coroutines.flow.asStateFlow
+import me.bumiller.ddcmp.domain.model.dream.Confidentiality
 import me.bumiller.ddcmp.domain.model.settings.ColorMode
 import me.bumiller.ddcmp.domain.model.settings.ColorTheme
-import me.bumiller.ddcmp.domain.model.dream.Confidentiality
 import me.bumiller.ddcmp.domain.model.settings.Settings
 import me.bumiller.ddcmp.domain.usecase.settings.GetSettingsUseCase
 import me.bumiller.ddcmp.domain.usecase.settings.SetSettingsUseCase
@@ -27,9 +27,9 @@ internal class FunctionalOnboardingViewmodel(
         /**
          * We go to import.
          */
-        data object GoToImport: ViewModelEvent
+        data object GoToImport : ViewModelEvent
 
-        data object FinishOnboarding: ViewModelEvent
+        data object FinishOnboarding : ViewModelEvent
 
     }
 
@@ -38,12 +38,12 @@ internal class FunctionalOnboardingViewmodel(
         /**
          * User finished onboarding
          */
-        data object FinishOnboarding: UiEvent
+        data object FinishOnboarding : UiEvent
 
         /**
          * User wants to perform import.
          */
-        data object DoImport: UiEvent
+        data object DoImport : UiEvent
 
         /**
          * User selected a new confidentiality settings.
@@ -53,22 +53,22 @@ internal class FunctionalOnboardingViewmodel(
         /**
          * User toggled the visibility of the color mode dropdown.
          */
-        data class ToggleColorModeDropdown(val enabled: Boolean): UiEvent
+        data class ToggleColorModeDropdown(val enabled: Boolean) : UiEvent
 
         /**
          * User selected a color mode.
          */
-        data class SelectColorMode(val mode: ColorMode): UiEvent
+        data class SelectColorMode(val mode: ColorMode) : UiEvent
 
         /**
          * User selected a color theme.
          */
-        data class SelectColorTheme(val theme: ColorTheme): UiEvent
+        data class SelectColorTheme(val theme: ColorTheme) : UiEvent
 
         /**
          * The user changed the unlock setting
          */
-        data class SetUnlock(val unlock: Boolean): UiEvent
+        data class SetUnlock(val unlock: Boolean) : UiEvent
 
     }
 
@@ -107,9 +107,11 @@ internal class FunctionalOnboardingViewmodel(
         is UiEvent.SelectColorMode -> {
             setSettings(settings.value.copy(colorMode = event.mode))
         }
+
         is UiEvent.SelectColorTheme -> {
             setSettings(settings.value.copy(colorTheme = event.theme))
         }
+
         is UiEvent.ToggleColorModeDropdown -> {
             updateUiState<UiState> {
                 it.copy(colorModeDropdownExpanded = event.enabled)

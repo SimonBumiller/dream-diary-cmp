@@ -7,4 +7,5 @@ import kotlinx.coroutines.SupervisorJob
 /**
  * Application-Scoped coroutine scope.
  */
-public class AppCoroutineScope : CoroutineScope by CoroutineScope(SupervisorJob() + Dispatchers.Default)
+public class AppCoroutineScope :
+    CoroutineScope by CoroutineScope(SupervisorJob() + Dispatchers.Default)

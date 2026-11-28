@@ -3,7 +3,7 @@ package me.bumiller.ddcmp.core.io.common
 import kotlinx.io.Buffer
 import kotlinx.io.RawSink
 
-internal class CountingSink(val delegate: RawSink): RawSink by delegate {
+internal class CountingSink(val delegate: RawSink) : RawSink by delegate {
 
     private var writtenByteCount = 0L
 

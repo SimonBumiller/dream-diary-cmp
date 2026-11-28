@@ -1,7 +1,6 @@
 package me.bumiller.ddcmp.work
 
 import me.bumiller.ddcmp.domain.infrastructure.BackupScheduler
-import me.bumiller.ddcmp.work.platform.PlatformBackgroundTaskScheduler
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.singleOf
 import org.koin.dsl.bind

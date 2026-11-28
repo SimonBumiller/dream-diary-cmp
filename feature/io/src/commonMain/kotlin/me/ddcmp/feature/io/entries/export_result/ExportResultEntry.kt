@@ -23,7 +23,6 @@ import me.ddcmp.feature.io.entries.export_result.ExportResultViewModel.UiEvent
 import me.ddcmp.feature.io.entries.export_result.ExportResultViewModel.ViewModelEvent
 import me.ddcmp.feature.io.entries.export_result.ExportResultViewModel.ViewModelEvent.Continue
 import org.jetbrains.compose.resources.stringResource
-import kotlin.time.ExperimentalTime
 
 @Composable
 internal fun ExportResultEntry(

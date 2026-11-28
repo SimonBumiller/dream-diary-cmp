@@ -1,9 +1,8 @@
 package me.bumiller.ddcmp.core.io
 
+import android.content.Context
 import io.github.vinceglb.filekit.PlatformFile
 import org.koin.core.context.GlobalContext
-
-import android.content.Context
 import java.io.File
 
 private const val AttachmentsDirectoryName = "attachments"

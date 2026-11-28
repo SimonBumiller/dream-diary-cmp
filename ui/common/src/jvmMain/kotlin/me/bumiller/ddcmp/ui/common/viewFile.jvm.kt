@@ -12,7 +12,7 @@ actual fun viewFile(
     return try {
         Desktop.getDesktop().open(file.file)
         true
-    } catch(e: IOException) {
+    } catch (e: IOException) {
         captureException(e)
         false
     }

@@ -40,7 +40,7 @@ internal class ImportResultViewModel(
 
     override suspend fun handleEvent(event: UiEvent) = when (event) {
         is UiEvent.Continue -> {
-            if(event.wasSuccess) {
+            if (event.wasSuccess) {
                 appScope.launch {
                     val settings = settings(Unit).first()
                     setSettings(settings.copy(onboardingFinished = true))

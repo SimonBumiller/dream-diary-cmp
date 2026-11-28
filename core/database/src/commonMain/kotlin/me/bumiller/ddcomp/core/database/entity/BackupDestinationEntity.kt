@@ -25,4 +25,4 @@ internal data class BackupDestinationEntity(
 
     val localJvmPath: String?
 
-): BaseEntity
+) : BaseEntity

@@ -9,6 +9,7 @@ public enum class Clearness {
      * Dream had very low clearness.
      */
     VeryLow,
+
     /**
      * Dream had low clearness.
      */

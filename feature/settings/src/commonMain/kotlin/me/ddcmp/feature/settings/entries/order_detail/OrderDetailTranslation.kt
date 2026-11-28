@@ -1,7 +1,6 @@
 package me.ddcmp.feature.settings.entries.order_detail
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.UpdateDisabled
@@ -59,7 +58,7 @@ internal fun OrderState.positiveActionLabelAndIcon() = Res.string.run {
 internal fun OrderState.negativeActionLabelAndIcon() = Res.string.run {
     when (this@negativeActionLabelAndIcon) {
         OrderState.Saved -> Icons.Outlined.Delete to order_detail_state_saved_negative_action_label
-        OrderState.Running -> Icons.Outlined.StopCircle  to order_detail_state_running_negative_action_label
+        OrderState.Running -> Icons.Outlined.StopCircle to order_detail_state_running_negative_action_label
         OrderState.Canceled -> null
     }
 }

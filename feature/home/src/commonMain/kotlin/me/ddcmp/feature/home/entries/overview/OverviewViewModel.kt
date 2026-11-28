@@ -24,7 +24,6 @@ import me.ddcmp.feature.home.entries.overview.OverviewViewModel.ViewModelEvent.G
 import me.ddcmp.feature.home.entries.overview.OverviewViewModel.ViewModelEvent.GoToTags
 import kotlin.time.Clock
 import kotlin.time.Duration.Companion.days
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 internal class OverviewViewModel(
@@ -32,10 +31,16 @@ internal class OverviewViewModel(
     allPersons: AllPersonUseCase,
     allEmotions: AllEmotionsUseCase,
     weeklyFreqStat: DreamWeeklyFrequencyStatistic
-): AppViewModel<UiEvent, ViewModelEvent>() {
+) : AppViewModel<UiEvent, ViewModelEvent>() {
 
     override suspend fun handleEvent(event: UiEvent) = when (event) {
-        is UiEvent.GoToDream -> fireEvent(GoToDream(event.dream.id, event.dream.confidentiality.locked))
+        is UiEvent.GoToDream -> fireEvent(
+            GoToDream(
+                event.dream.id,
+                event.dream.confidentiality.locked
+            )
+        )
+
         UiEvent.GoToDreams -> fireEvent(GoToDreams)
         UiEvent.GoToEmotions -> fireEvent(GoToEmotions)
         UiEvent.GoToPersons -> fireEvent(GoToPersons)
@@ -75,31 +80,32 @@ internal class OverviewViewModel(
             referenceDay = end
         )
     }
+
     val recentDreamActivity = weeklyFreqStat(weeklyFreqStatQuery())
         .map { o -> o.map { it.lastSevenDaysRelative } }
         .stateIn(null)
 
 
-    sealed interface UiEvent: UIE {
-        data object GoToPersons: UiEvent
-        data object GoToTags: UiEvent
-        data object GoToSettings: UiEvent
-        data object GoToEmotions: UiEvent
-        data object GoToDreams: UiEvent
-        data object GoToStatistics: UiEvent
+    sealed interface UiEvent : UIE {
+        data object GoToPersons : UiEvent
+        data object GoToTags : UiEvent
+        data object GoToSettings : UiEvent
+        data object GoToEmotions : UiEvent
+        data object GoToDreams : UiEvent
+        data object GoToStatistics : UiEvent
         data object AddDream : UiEvent
 
-        data class GoToDream(val dream: Dream): UiEvent
+        data class GoToDream(val dream: Dream) : UiEvent
     }
 
-    sealed interface ViewModelEvent: VME {
-        data object GoToPersons: ViewModelEvent
-        data object GoToSettings: ViewModelEvent
-        data object GoToEmotions: ViewModelEvent
-        data object GoToDreams: ViewModelEvent
-        data object GoToTags: ViewModelEvent
-        data object GoToStatistics: ViewModelEvent
-        data class GoToDream(val dreamId: Long, val secured: Boolean): ViewModelEvent
+    sealed interface ViewModelEvent : VME {
+        data object GoToPersons : ViewModelEvent
+        data object GoToSettings : ViewModelEvent
+        data object GoToEmotions : ViewModelEvent
+        data object GoToDreams : ViewModelEvent
+        data object GoToTags : ViewModelEvent
+        data object GoToStatistics : ViewModelEvent
+        data class GoToDream(val dreamId: Long, val secured: Boolean) : ViewModelEvent
         data object AddDream : ViewModelEvent
     }
 

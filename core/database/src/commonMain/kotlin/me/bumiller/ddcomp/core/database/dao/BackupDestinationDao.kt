@@ -5,13 +5,11 @@ import androidx.room.Delete
 import androidx.room.Query
 import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
-import me.bumiller.ddcomp.core.database.dao.base.AggregateDao
 import me.bumiller.ddcomp.core.database.dao.base.BaseDao
 import me.bumiller.ddcomp.core.database.entity.BackupDestinationEntity
-import me.bumiller.ddcomp.core.database.entity.DreamEntity
 
 @Dao
-internal interface BackupDestinationDao: BaseDao<BackupDestinationEntity> {
+internal interface BackupDestinationDao : BaseDao<BackupDestinationEntity> {
 
     @Upsert
     override suspend fun upsert(entity: BackupDestinationEntity): Long

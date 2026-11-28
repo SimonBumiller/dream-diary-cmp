@@ -13,8 +13,6 @@ import me.bumiller.ddcmp.domain.model.meta.SortMode
 import me.bumiller.ddcmp.domain.model.stats.Stat
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
 import me.bumiller.ddcmp.domain.usecase.meta.FlowUseCase
-import kotlin.time.Duration.Companion.days
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
@@ -40,8 +38,8 @@ public abstract class DreamListBasedStatistic<I, O>(
         dateRange = i(),
         synchronousDelegate = { dreams ->
             val start = dreams.minOfOrNull { it.dream.dreamt }?.toLocalDateTime(timeZone)?.date
-            val end = if(forceEnd) i().endInclusive
-                else dreams.maxOfOrNull { it.dream.dreamt }?.toLocalDateTime(timeZone)?.date
+            val end = if (forceEnd) i().endInclusive
+            else dreams.maxOfOrNull { it.dream.dreamt }?.toLocalDateTime(timeZone)?.date
             val empiricalRange = if (start != null && end != null) start..end
             else return@asynchronousDreamStatistic null
 

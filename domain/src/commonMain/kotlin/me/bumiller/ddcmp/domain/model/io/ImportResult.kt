@@ -2,7 +2,6 @@ package me.bumiller.ddcmp.domain.model.io
 
 import me.bumiller.ddcmp.domain.model.meta.ProcessResult
 import me.bumiller.ddcmp.domain.model.meta.Unique
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
@@ -20,14 +19,18 @@ public sealed interface ImportResult : Unique, ProcessResult {
         /**
          * A problem occurred reading the file.
          */
-        public data class FileAccess(override val id: Long, override val started: Instant,
-                              override val ended: Instant) : Failure
+        public data class FileAccess(
+            override val id: Long, override val started: Instant,
+            override val ended: Instant
+        ) : Failure
 
         /**
          * The file did not adhere to the data format specified.
          */
-        public data class FileFormat(override val id: Long, override val started: Instant,
-                              override val ended: Instant) : Failure
+        public data class FileFormat(
+            override val id: Long, override val started: Instant,
+            override val ended: Instant
+        ) : Failure
 
         /**
          * Data consistency was not present, e.g. invalid references.

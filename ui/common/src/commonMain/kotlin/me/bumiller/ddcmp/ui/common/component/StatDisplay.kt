@@ -64,7 +64,7 @@ public fun <T> StatCard(
                         .weight(1F)
                 )
 
-                if(badges != null && stat is Stat.Present) {
+                if (badges != null && stat is Stat.Present) {
                     badges(stat.stat)
                 }
             }

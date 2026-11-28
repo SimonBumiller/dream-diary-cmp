@@ -1,13 +1,12 @@
 package me.bumiller.ddcmp.ui.common
 
-import io.github.vinceglb.filekit.PlatformFile
-import org.koin.core.context.GlobalContext
-
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.FileProvider
 import io.github.vinceglb.filekit.AndroidFile
+import io.github.vinceglb.filekit.PlatformFile
 import me.bumiller.ddcmp.common.captureException
+import org.koin.core.context.GlobalContext
 
 public actual fun viewFile(
     file: PlatformFile,
@@ -20,6 +19,7 @@ public actual fun viewFile(
             val file = (file.androidFile as AndroidFile.FileWrapper).file
             FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         }
+
         is AndroidFile.UriWrapper -> (file.androidFile as AndroidFile.UriWrapper).uri
     }
 

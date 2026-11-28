@@ -7,7 +7,6 @@ import androidx.room.Upsert
 import kotlinx.coroutines.flow.Flow
 import me.bumiller.ddcomp.core.database.dao.base.BaseDao
 import me.bumiller.ddcomp.core.database.entity.ExportLogEntity
-import me.bumiller.ddcomp.core.database.entity.ImportLogEntity
 
 @Dao
 internal interface ExportLogDao : BaseDao<ExportLogEntity> {

@@ -10,7 +10,7 @@ import me.bumiller.ddcmp.domain.usecase.meta.UseCase
 public class ExportUseCase(
     private val exporterFactory: BackupExporterFactory,
     private val exportRepo: ExportLogRepository
-): UseCase<I, Long> {
+) : UseCase<I, Long> {
 
     override suspend fun invoke(i: I): Long {
         val exporter = exporterFactory.createExporter(i.options)

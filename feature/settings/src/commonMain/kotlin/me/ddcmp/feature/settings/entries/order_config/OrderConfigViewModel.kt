@@ -50,8 +50,18 @@ internal class OrderConfigViewModel(
         is UiEvent.ChangeIOFileType -> updateUiState<OrderState> { it.copy(ioFileType = event.fileType) }
         is UiEvent.ChangeIOOption -> updateUiState<OrderState> { it.copy(ioOption = event.type) }
         is UiEvent.ChangeKeepLast -> updateUiState<OrderState> { it.copy(keepLast = event.keepLast) }
-        is UiEvent.ChangeScheduleDays -> updateUiState<OrderState> { it.copy(scheduleDays = event.scheduleDays ?: 0) }
-        is UiEvent.ChangeScheduleHours -> updateUiState<OrderState> { it.copy(scheduleHours = event.scheduleHours ?: 0) }
+        is UiEvent.ChangeScheduleDays -> updateUiState<OrderState> {
+            it.copy(
+                scheduleDays = event.scheduleDays ?: 0
+            )
+        }
+
+        is UiEvent.ChangeScheduleHours -> updateUiState<OrderState> {
+            it.copy(
+                scheduleHours = event.scheduleHours ?: 0
+            )
+        }
+
         is UiEvent.ChangeLimitlessRetention -> updateUiState<OrderState> {
             it.copy(
                 limitlessRetention = event.limitless
@@ -68,9 +78,10 @@ internal class OrderConfigViewModel(
             updateUiState<UiState> { it.copy(showCancelConfirmDialog = !it.showCancelConfirmDialog) }
 
             // Check inverted because we inverted it
-            if(!uiState.value.showCancelConfirmDialog) fireEvent(ViewModelEvent.Cancelled)
+            if (!uiState.value.showCancelConfirmDialog) fireEvent(ViewModelEvent.Cancelled)
             else Unit
         }
+
         UiEvent.ClickSaveOrder -> saveConfig()
         UiEvent.DismissCancel -> updateUiState<UiState> { it.copy(showCancelConfirmDialog = false) }
     }

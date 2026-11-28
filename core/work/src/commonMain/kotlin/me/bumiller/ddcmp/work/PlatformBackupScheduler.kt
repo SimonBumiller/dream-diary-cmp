@@ -7,7 +7,6 @@ import me.bumiller.ddcmp.work.platform.PlatformBackgroundTaskScheduler
 import me.bumiller.ddcmp.work.worker.PeriodicBackupWorkInput
 import kotlin.time.Clock
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.minutes
 
 private const val TAG = "me.bumiller.ddcmp.work.periodic_backup"
 
@@ -22,8 +21,8 @@ internal class PlatformBackupScheduler(
         val now = Clock.System.now()
 
         val timeDifference = order.initialTime - now
-        val initialDelay = if(timeDifference.isNegative()) Duration.ZERO
-            else timeDifference
+        val initialDelay = if (timeDifference.isNegative()) Duration.ZERO
+        else timeDifference
 
         val input = PeriodicBackupWorkInput(order.id)
 

@@ -136,7 +136,7 @@ private fun ExportConfigEntry(
 
             FilePickerSection(onEvent, uiState)
 
-            if(uiState.type == IOOptionType.Normal) {
+            if (uiState.type == IOOptionType.Normal) {
                 HorizontalDivider()
             }
 
@@ -150,7 +150,7 @@ private fun ExportOptions(
     uiState: UiState,
     onEvent: (UiEvent) -> Unit
 ) {
-    if(uiState.type == IOOptionType.Normal) {
+    if (uiState.type == IOOptionType.Normal) {
         FileTypeOption(uiState, onEvent)
     }
 }
@@ -186,7 +186,7 @@ private fun FilePickerSection(
     val fileNameSuggestion = stringResource(Res.string.export_suggested_filename, today)
 
     FileSaverTextField(
-        modifier= Modifier,
+        modifier = Modifier,
         file = uiState.file,
         onFileChanged = { onEvent(UiEvent.FileSelected(it)) },
         suggestedName = fileNameSuggestion,

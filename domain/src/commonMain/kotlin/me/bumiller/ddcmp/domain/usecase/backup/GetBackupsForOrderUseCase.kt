@@ -10,7 +10,7 @@ import me.bumiller.ddcmp.domain.usecase.meta.FlowUseCase
 
 public class GetBackupsForOrderUseCase(
     private val backupRepo: PeriodicBackupRepository
-): FlowUseCase<Long, BackupsForOrder> {
+) : FlowUseCase<Long, BackupsForOrder> {
 
     override fun invoke(i: Long): Flow<BackupsForOrder> =
         backupRepo.forOrder(i)

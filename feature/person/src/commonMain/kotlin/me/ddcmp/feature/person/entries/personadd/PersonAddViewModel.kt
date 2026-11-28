@@ -68,7 +68,8 @@ internal class PersonAddViewModel(
 
     val uiState = uiState<UiState>().asStateFlow()
 
-    private val tagsQuery = AllTagUseCase.I(sortMode = SortMode.TagSort.Name, target = Tag.TagTarget.Person)
+    private val tagsQuery =
+        AllTagUseCase.I(sortMode = SortMode.TagSort.Name, target = Tag.TagTarget.Person)
 
     /**
      * The tags available for selection by the user.

@@ -49,7 +49,7 @@ internal class OrderDetailViewModel(
      */
     val orderBackups = getBackups(orderId)
         .onEach {
-            if(it.mostRecentBackup?.export !is ExportResult.Failure)
+            if (it.mostRecentBackup?.export !is ExportResult.Failure)
                 updateUiState<UiState> { it.copy(recentBackupErrorDialogVisible = false) }
         }
         .stateIn(null)
@@ -104,12 +104,12 @@ internal class OrderDetailViewModel(
         data object TriggerPositiveAction : UiEvent
         data object TriggerNegativeAction : UiEvent
         data object ClickBack : UiEvent
-        data object ToggleRecentBackupErrorDialog: UiEvent
+        data object ToggleRecentBackupErrorDialog : UiEvent
     }
 
     sealed interface ViewModelEvent : VME {
         data object NavigateBack : ViewModelEvent
-        data object NavigateToFreshSetup: ViewModelEvent
+        data object NavigateToFreshSetup : ViewModelEvent
     }
 
 }

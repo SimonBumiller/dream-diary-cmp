@@ -49,8 +49,8 @@ internal fun BaseOnboardingLayout(
 ) {
     val sizeClass = LocalWindowSizeClass.current
 
-    val padding = if(primaryPadding) PaddingValues(horizontal = 48.dp)
-        else PaddingValues()
+    val padding = if (primaryPadding) PaddingValues(horizontal = 48.dp)
+    else PaddingValues()
 
     if (sizeClass.doVertical) {
         Column(
@@ -119,10 +119,10 @@ internal fun OnboardingTextSection(
     buttonLabel: String? = null,
     onClick: (() -> Unit)? = null
 ) {
-    val titlePadding = if(slimWidth) PaddingValues(horizontal = 48.dp)
-        else PaddingValues(horizontal = 12.dp)
-    val descriptionPadding = if(slimWidth) PaddingValues(horizontal = 24.dp)
-        else PaddingValues(horizontal = 6.dp)
+    val titlePadding = if (slimWidth) PaddingValues(horizontal = 48.dp)
+    else PaddingValues(horizontal = 12.dp)
+    val descriptionPadding = if (slimWidth) PaddingValues(horizontal = 24.dp)
+    else PaddingValues(horizontal = 6.dp)
 
     Column(
         modifier = modifier

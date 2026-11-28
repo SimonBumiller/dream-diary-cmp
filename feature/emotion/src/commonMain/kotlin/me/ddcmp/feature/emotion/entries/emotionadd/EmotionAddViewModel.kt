@@ -10,7 +10,7 @@ import kotlinx.coroutines.launch
 import me.bumiller.ddcmp.domain.model.emotion.Emotion
 import me.bumiller.ddcmp.domain.model.emotion.EmotionCoordinate
 import me.bumiller.ddcmp.domain.usecase.emotion.AllEmotionsUseCase
-import me.bumiller.ddcmp.domain.usecase.emotion.AllEmotionsUseCase.*
+import me.bumiller.ddcmp.domain.usecase.emotion.AllEmotionsUseCase.I
 import me.bumiller.ddcmp.domain.usecase.emotion.DeleteEmotionUseCase
 import me.bumiller.ddcmp.domain.usecase.emotion.SaveEmotionUseCase
 import me.bumiller.ddcmp.domain.util.AppCoroutineScope
@@ -30,7 +30,8 @@ internal class EmotionAddViewModel(
 ) :
     AppViewModel<EmotionAddViewModel.UiEvent, EmotionAddViewModel.ViewModelEvent>() {
 
-    private var navRoute: EmotionRoutes.AddEmotion = savedStateHandle.toRoute<EmotionRoutes.AddEmotion>()
+    private var navRoute: EmotionRoutes.AddEmotion =
+        savedStateHandle.toRoute<EmotionRoutes.AddEmotion>()
 
     val isAdd = navRoute.emotionId == null
 

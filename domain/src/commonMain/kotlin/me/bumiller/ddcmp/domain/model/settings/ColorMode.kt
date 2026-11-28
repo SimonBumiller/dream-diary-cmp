@@ -17,7 +17,7 @@ public enum class ColorMode {
 
     /**
      * System oriented.
-      */
+     */
     System
 
 }

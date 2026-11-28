@@ -51,7 +51,7 @@ public fun ColorPicker(
             .background(Color(selectedColor ?: colors.flatten().first()))
             .clickable { popupVisible = !popupVisible }
     ) {
-        if(popupVisible) {
+        if (popupVisible) {
             Popup(
                 alignment = Alignment.Center,
                 onDismissRequest = { popupVisible = false }
@@ -77,7 +77,11 @@ public fun ColorPicker(
                                             .clip(CircleShape)
                                             .background(Color(color))
                                             .let {
-                                                if(color == selectedColor) it.border(2.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                                                if (color == selectedColor) it.border(
+                                                    2.dp,
+                                                    MaterialTheme.colorScheme.outline,
+                                                    CircleShape
+                                                )
                                                 else it
                                             }
                                             .clickable {

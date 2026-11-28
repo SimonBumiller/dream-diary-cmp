@@ -49,7 +49,13 @@ internal class ImporterFactoryImpl(
                     options.contentFileType
                 )
 
-                IOFileType.Xml -> XmlImportStrategy(saveDream, savePerson, saveEmotion, saveTag, attachmentMetaRepository)
+                IOFileType.Xml -> XmlImportStrategy(
+                    saveDream,
+                    savePerson,
+                    saveEmotion,
+                    saveTag,
+                    attachmentMetaRepository
+                )
             }.let { ZipFileImporter(it, attachmentStorage, allAttachmentMetas) }
         }
 }

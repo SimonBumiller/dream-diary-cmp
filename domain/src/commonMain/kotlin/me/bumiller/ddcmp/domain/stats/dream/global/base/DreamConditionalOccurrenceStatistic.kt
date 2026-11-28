@@ -8,7 +8,6 @@ import me.bumiller.ddcmp.domain.model.stats.RelativeRelation
 import me.bumiller.ddcmp.domain.stats.dream.global.base.DreamConditionalOccurrenceStatistic.ConditionalOccurrenceInfo
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 
 /**
  * This statistic calculates how certain dream properties are affected by the presence of another.
@@ -63,7 +62,7 @@ public abstract class DreamConditionalOccurrenceStatistic<I, Attribute : Unique>
             // Example: Attribute is present only once overall, but once with requirement.
             // Would cause a very high overrepresentation but that has no
             // statistical significance.
-            if(totalOccurrences < 3)
+            if (totalOccurrences < 3)
                 return@map null
 
             // How often the attribute appears only in the dreams satisfying the requirement

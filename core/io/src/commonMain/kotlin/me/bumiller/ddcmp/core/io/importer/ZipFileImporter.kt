@@ -36,7 +36,7 @@ internal class ZipFileImporter(
                 val dataResult = strategy.readDataFrom(it)
                 val attachmentResult = importAttachments(it)
 
-                if(!attachmentResult) DataImportStrategy.DataResult.ReadError
+                if (!attachmentResult) DataImportStrategy.DataResult.ReadError
                 else dataResult
             }
 

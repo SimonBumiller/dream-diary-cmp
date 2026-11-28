@@ -7,7 +7,7 @@ import kotlin.time.Instant
 /**
  * Result when exporting data.
  */
-public sealed interface ExportResult: Unique, ProcessResult {
+public sealed interface ExportResult : Unique, ProcessResult {
 
     override val id: Long
 
@@ -29,18 +29,20 @@ public sealed interface ExportResult: Unique, ProcessResult {
          */
         val fileLocation: String
 
-    ): ExportResult
+    ) : ExportResult
 
     /**
      * Failure arose when exporting.
      */
-    public sealed interface Failure: ExportResult {
+    public sealed interface Failure : ExportResult {
 
         /**
          * The file could not be accessed.
          */
-        public data class FileAccess(override val id: Long, override val started: Instant,
-                              override val ended: Instant): Failure
+        public data class FileAccess(
+            override val id: Long, override val started: Instant,
+            override val ended: Instant
+        ) : Failure
 
     }
 

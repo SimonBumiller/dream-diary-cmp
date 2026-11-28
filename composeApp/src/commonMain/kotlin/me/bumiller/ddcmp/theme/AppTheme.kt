@@ -29,8 +29,8 @@ internal fun AppTheme(
         ColorMode.System -> isSystemInDarkTheme()
     }
 
-    val staticTheme = if(doDark) AppDarkColorScheme
-        else AppLightColorScheme
+    val staticTheme = if (doDark) AppDarkColorScheme
+    else AppLightColorScheme
 
     val colorScheme = when (theme) {
         ColorTheme.System -> systemTheme(doDark) ?: staticTheme

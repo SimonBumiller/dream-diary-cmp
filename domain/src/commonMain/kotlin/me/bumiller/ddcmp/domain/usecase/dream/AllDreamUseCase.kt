@@ -9,11 +9,9 @@ import me.bumiller.ddcmp.common.combineSafe
 import me.bumiller.ddcmp.domain.infrastructure.AttachmentMetaRepository
 import me.bumiller.ddcmp.domain.infrastructure.DreamRepository
 import me.bumiller.ddcmp.domain.infrastructure.EmotionRepository
-import me.bumiller.ddcmp.domain.infrastructure.PersonRepository
 import me.bumiller.ddcmp.domain.infrastructure.TagRepository
 import me.bumiller.ddcmp.domain.model.attachment.AttachmentMeta
 import me.bumiller.ddcmp.domain.model.dream.Dream
-import me.bumiller.ddcmp.domain.model.dream.Person
 import me.bumiller.ddcmp.domain.model.dream.Tag
 import me.bumiller.ddcmp.domain.model.emotion.Emotion
 import me.bumiller.ddcmp.domain.model.emotion.Valence
@@ -85,10 +83,10 @@ public open class AllDreamUseCase(
         if (other == null) 1 else String.CASE_INSENSITIVE_ORDER.compare(this, other)
     }
 
-    private fun <T: Enum<T>> T?.compareTo(other: T?) = if(this == null) {
-        if(other == null) 0 else 1
+    private fun <T : Enum<T>> T?.compareTo(other: T?) = if (this == null) {
+        if (other == null) 0 else 1
     } else {
-        if(other == null) 1 else this.compareTo(other)
+        if (other == null) 1 else this.compareTo(other)
     }
 
     private fun List<O>.applyFilter(i: I) =

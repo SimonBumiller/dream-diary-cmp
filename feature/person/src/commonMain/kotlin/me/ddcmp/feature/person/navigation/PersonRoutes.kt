@@ -14,7 +14,7 @@ internal sealed interface PersonRoutes {
     @Serializable
     data class PersonDetail(
         val personId: Long
-    ): PersonRoutes
+    ) : PersonRoutes
 
     @Serializable
     data class AddPerson(

@@ -1,14 +1,13 @@
 package me.bumiller.ddcmp.core.io
 
 import io.github.vinceglb.filekit.PlatformFile
-import io.github.vinceglb.filekit.bookmarkData
 import io.github.vinceglb.filekit.createdAt
 import io.github.vinceglb.filekit.delete
 import io.github.vinceglb.filekit.list
 import me.bumiller.ddcmp.domain.io.DirectoryTruncator
 import kotlin.time.Instant
 
-internal class DirectoryTruncatorImpl: DirectoryTruncator {
+internal class DirectoryTruncatorImpl : DirectoryTruncator {
 
     override suspend fun ensureMaxFileCount(
         directory: PlatformFile,
@@ -18,7 +17,7 @@ internal class DirectoryTruncatorImpl: DirectoryTruncator {
 
         val children = directory.list()
 
-        if(children.size <= maxCount) return 0
+        if (children.size <= maxCount) return 0
 
         val deleteCount = children.size - maxCount
 

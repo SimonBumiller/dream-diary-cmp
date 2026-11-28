@@ -11,7 +11,7 @@ private const val DISABLED_ALPHA = 0.38F
 public fun DisabledContent(disabled: Boolean = true, content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalContentColor provides MaterialTheme.colorScheme.onSurface.copy(
-            alpha = if(disabled) DISABLED_ALPHA else 1F
+            alpha = if (disabled) DISABLED_ALPHA else 1F
         ),
         content = content
     )

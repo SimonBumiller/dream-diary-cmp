@@ -7,7 +7,7 @@ import me.bumiller.ddcmp.domain.model.backup.PeriodicBackup
 /**
  * Repository granting access to a collection of periodic backup instances.
  */
-public interface PeriodicBackupRepository: Repository<PeriodicBackup> {
+public interface PeriodicBackupRepository : Repository<PeriodicBackup> {
 
     /**
      * Gets all backups for a specific order.

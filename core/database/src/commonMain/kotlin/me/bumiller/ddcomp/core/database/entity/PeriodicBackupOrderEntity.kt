@@ -46,7 +46,7 @@ internal data class PeriodicBackupOrderEntity(
 
     val exportFileType: String?
 
-): BaseEntity {
+) : BaseEntity {
 
     data class Aggregate(
 

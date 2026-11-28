@@ -4,7 +4,6 @@ import me.bumiller.ddcmp.core.io.exporter.ZipFileExporter
 import me.bumiller.ddcmp.core.io.exporter.strategy.LegacyExportStrategy
 import me.bumiller.ddcmp.core.io.exporter.strategy.ListBasedExportStrategy
 import me.bumiller.ddcmp.core.io.exporter.strategy.XmlExportStrategy
-import me.bumiller.ddcmp.domain.io.AttachmentStorage
 import me.bumiller.ddcmp.domain.io.BackupExporterFactory
 import me.bumiller.ddcmp.domain.model.io.ExportOption
 import me.bumiller.ddcmp.domain.model.io.IOFileType

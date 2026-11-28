@@ -46,7 +46,8 @@ public data class Settings(
         /**
          * The default settings instance to be used when none is available.
          */
-        public val Default: Settings = Settings(false, ColorMode.System, ColorTheme.App, Confidentiality.None, false, null)
+        public val Default: Settings =
+            Settings(false, ColorMode.System, ColorTheme.App, Confidentiality.None, false, null)
 
     }
 

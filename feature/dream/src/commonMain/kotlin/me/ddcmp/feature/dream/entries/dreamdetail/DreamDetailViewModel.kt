@@ -22,13 +22,13 @@ import me.bumiller.ddcmp.ui.common.UIE
 import me.bumiller.ddcmp.ui.common.VME
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.UiEvent
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent
-import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.*
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.DownloadFinished
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.GoBack
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.GoToDreamStats
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.GoToEdit
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.GoToEmotion
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.GoToPerson
+import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.OpenDirectory
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.OpenSaverPicker
 import me.ddcmp.feature.dream.entries.dreamdetail.DreamDetailViewModel.ViewModelEvent.ShowFile
 import me.ddcmp.feature.dream.navigation.DreamRoutes

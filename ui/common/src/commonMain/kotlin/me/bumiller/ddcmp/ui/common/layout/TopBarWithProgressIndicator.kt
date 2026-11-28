@@ -24,7 +24,7 @@ public fun TopBarWithProgressIndicator(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .alpha(if(loading) 1F else 0F)
+                .alpha(if (loading) 1F else 0F)
         ) {
             LinearProgressIndicator(
                 modifier = Modifier

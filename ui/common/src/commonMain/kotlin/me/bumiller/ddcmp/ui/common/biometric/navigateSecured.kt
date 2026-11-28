@@ -73,7 +73,7 @@ internal inline fun <reified T : Any> NavGraphBuilder.setRouteSecurable(controll
         BiometricContainer(
             state = state
         ) { result ->
-            if(result !is BiometricResult.AuthenticationSuccess) return@BiometricContainer
+            if (result !is BiometricResult.AuthenticationSuccess) return@BiometricContainer
 
             val securedState = controller.currentBackStackEntry
                 ?.savedStateHandle
@@ -125,7 +125,10 @@ public inline fun <reified T : Any> NavController.navigateSecured(
         val biometricRoute = BiometricCheck(T::class.qualifiedName!!).routeName
         navigate(biometricRoute)
     } catch (e: Exception) {
-        throw IllegalArgumentException("No secured nav-destination was declared for route $route. Ensure it was declared using securableComposable.", e)
+        throw IllegalArgumentException(
+            "No secured nav-destination was declared for route $route. Ensure it was declared using securableComposable.",
+            e
+        )
     }
 
     val serializedRoute = Json.encodeToString(route)

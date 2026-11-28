@@ -1,6 +1,5 @@
 package me.ddcmp.feature.person.entries.personlist
 
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import me.bumiller.ddcmp.domain.usecase.person.AllPersonUseCase
 import me.bumiller.ddcmp.ui.common.AppViewModel
 import me.bumiller.ddcmp.ui.common.UIE
@@ -11,7 +10,6 @@ import me.ddcmp.feature.person.entries.personlist.PersonListViewModel.ViewModelE
 import me.ddcmp.feature.person.entries.personlist.PersonListViewModel.ViewModelEvent.NavigateToAdd
 import me.ddcmp.feature.person.entries.personlist.PersonListViewModel.ViewModelEvent.NavigateToEdit
 import me.ddcmp.feature.person.entries.personlist.PersonListViewModel.ViewModelEvent.NavigateToPerson
-import kotlin.time.ExperimentalTime
 
 internal class PersonListViewModel(
     getPersons: AllPersonUseCase

@@ -35,9 +35,17 @@ internal object ListBased {
     ) {
 
         fun toModel() = ModelDream(
-            id, Instant.fromEpochMilliseconds(created), Instant.fromEpochMilliseconds(edited),
-            Instant.fromEpochMilliseconds(created), title, description, note, favorite,
-            Confidentiality.valueOf(confidentiality), clearness?.let(Clearness::valueOf), intensity?.let(Intensity::valueOf)
+            id,
+            Instant.fromEpochMilliseconds(created),
+            Instant.fromEpochMilliseconds(edited),
+            Instant.fromEpochMilliseconds(created),
+            title,
+            description,
+            note,
+            favorite,
+            Confidentiality.valueOf(confidentiality),
+            clearness?.let(Clearness::valueOf),
+            intensity?.let(Intensity::valueOf)
         )
 
         companion object {

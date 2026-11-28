@@ -8,12 +8,10 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaDayOfWeek
 import kotlinx.datetime.toJavaLocalDate
 import kotlinx.datetime.toJavaLocalDateTime
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.util.Locale
-import kotlin.time.Instant
 
 @RequiresApi(Build.VERSION_CODES.O)
 public actual fun formatLocalDate(date: LocalDate): String {

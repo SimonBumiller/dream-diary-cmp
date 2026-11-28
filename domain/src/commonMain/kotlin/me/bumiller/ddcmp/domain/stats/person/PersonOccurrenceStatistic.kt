@@ -7,12 +7,11 @@ import me.bumiller.ddcmp.domain.stats.dream.global.base.DreamListBasedStatistic
 import me.bumiller.ddcmp.domain.stats.person.PersonOccurrenceStatistic.PersonOccurrenceInfo
 import me.bumiller.ddcmp.domain.usecase.dream.AllDreamUseCase
 import kotlin.time.Clock
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 public class PersonOccurrenceStatistic(
     allDreams: AllDreamUseCase
-): DreamListBasedStatistic<Long, PersonOccurrenceInfo>(allDreams) {
+) : DreamListBasedStatistic<Long, PersonOccurrenceInfo>(allDreams) {
 
     override suspend fun invoke(
         input: Long,
@@ -24,7 +23,7 @@ public class PersonOccurrenceStatistic(
                 dream.persons.any { input == it.person.id }
             }
 
-        if(dreamsWithPerson.isEmpty()) return null
+        if (dreamsWithPerson.isEmpty()) return null
 
         return PersonOccurrenceInfo(
             last = dreamsWithPerson

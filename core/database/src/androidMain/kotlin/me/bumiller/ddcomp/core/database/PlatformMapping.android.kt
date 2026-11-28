@@ -28,22 +28,22 @@ internal actual object PlatformMapping {
 
     actual object Reverse {
 
-        actual fun backupDestination(entity: BackupDestinationEntity): BackupDestination = entity.run {
-            val isLocalPath = localAndroidPath != null
-            val isLocalUri = localAndroidUri != null
+        actual fun backupDestination(entity: BackupDestinationEntity): BackupDestination =
+            entity.run {
+                val isLocalPath = localAndroidPath != null
+                val isLocalUri = localAndroidUri != null
 
-            val isLocalDir = isLocalPath || isLocalUri
+                val isLocalDir = isLocalPath || isLocalUri
 
-            if(isLocalDir) BackupDestination.LocalDirectory(
-                id = id,
-                created = created,
-                directory = if(isLocalPath) PlatformFile(localAndroidPath.toPath())
-                    else if(isLocalUri) PlatformFile(localAndroidUri.toUri())
+                if (isLocalDir) BackupDestination.LocalDirectory(
+                    id = id,
+                    created = created,
+                    directory = if (isLocalPath) PlatformFile(localAndroidPath.toPath())
+                    else if (isLocalUri) PlatformFile(localAndroidUri.toUri())
                     else error("For local directory, either uri or path must be given.")
-            )
-
-            else error("No other backup destination candidate found.")
-        }
+                )
+                else error("No other backup destination candidate found.")
+            }
 
     }
 

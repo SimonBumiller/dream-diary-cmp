@@ -1,6 +1,5 @@
 package me.bumiller.ddcomp.core.database.entity
 
-import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 import me.bumiller.ddcomp.core.database.entity.base.BaseEntity

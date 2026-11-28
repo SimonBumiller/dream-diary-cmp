@@ -2,6 +2,7 @@ package me.bumiller.ddcomp.core.database
 
 import androidx.room.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
+import me.bumiller.ddcmp.domain.infrastructure.AttachmentMetaRepository
 import me.bumiller.ddcmp.domain.infrastructure.DreamRepository
 import me.bumiller.ddcmp.domain.infrastructure.EmotionRepository
 import me.bumiller.ddcmp.domain.infrastructure.ExportLogRepository
@@ -10,22 +11,21 @@ import me.bumiller.ddcmp.domain.infrastructure.PeriodicBackupOrderRepository
 import me.bumiller.ddcmp.domain.infrastructure.PeriodicBackupRepository
 import me.bumiller.ddcmp.domain.infrastructure.PersonRepository
 import me.bumiller.ddcmp.domain.infrastructure.TagRepository
-import me.bumiller.ddcmp.domain.infrastructure.AttachmentMetaRepository
 import me.bumiller.ddcomp.core.database.migrations.Migration_9_10
 import org.koin.core.module.Module
-import org.koin.core.scope.Scope
 import org.koin.core.module.dsl.singleOf
+import org.koin.core.scope.Scope
 import org.koin.dsl.bind
 import org.koin.dsl.module
+import me.bumiller.ddcomp.core.database.repository.AttachmentMetaRepository as AttachmentMetaRepositoryImpl
 import me.bumiller.ddcomp.core.database.repository.DreamRepository as DreamRepositoryImpl
 import me.bumiller.ddcomp.core.database.repository.EmotionRepository as EmotionRepositoryImpl
-import me.bumiller.ddcomp.core.database.repository.ImportLogRepository as ImportLogRepositoryImpl
 import me.bumiller.ddcomp.core.database.repository.ExportLogRepository as ExportLogRepositoryImpl
-import me.bumiller.ddcomp.core.database.repository.PersonRepository as PersonRepositoryImpl
+import me.bumiller.ddcomp.core.database.repository.ImportLogRepository as ImportLogRepositoryImpl
 import me.bumiller.ddcomp.core.database.repository.PeriodicBackupOrderRepository as PeriodicBackupOrderRepositoryImpl
 import me.bumiller.ddcomp.core.database.repository.PeriodicBackupRepository as PeriodicBackupRepositoryImpl
+import me.bumiller.ddcomp.core.database.repository.PersonRepository as PersonRepositoryImpl
 import me.bumiller.ddcomp.core.database.repository.TagRepository as TagRepositoryImpl
-import me.bumiller.ddcomp.core.database.repository.AttachmentMetaRepository as AttachmentMetaRepositoryImpl
 
 /**
  * Platform specific method to create the database builder

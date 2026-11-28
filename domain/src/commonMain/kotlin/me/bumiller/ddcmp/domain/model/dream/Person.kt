@@ -3,7 +3,6 @@ package me.bumiller.ddcmp.domain.model.dream
 import me.bumiller.ddcmp.domain.model.meta.Editable
 import me.bumiller.ddcmp.domain.model.meta.Searchable
 import me.bumiller.ddcmp.domain.model.meta.Unique
-import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
@@ -25,7 +24,7 @@ public data class Person(
      */
     var note: String?
 
-): Unique, Editable, Searchable {
+) : Unique, Editable, Searchable {
 
     override val searchableFields: List<String>
         get() = listOfNotNull(name, note)
