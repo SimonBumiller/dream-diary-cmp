@@ -5,9 +5,14 @@ import androidx.sqlite.SQLiteConnection
 import androidx.sqlite.execSQL
 import me.bumiller.ddcmp.domain.model.dream.Tag
 import me.bumiller.ddcomp.core.database.entity.TagEntity
+import me.bumiller.ddcomp.core.database.entity.DreamEntity
 
 /**
  * Database migration from version 9 to version 10.
+ *
+ * Version 10 added [DreamEntity.clearness] and [DreamEntity.intensity].
+ *
+ * This migration adds the fields and gives them a default vaue 'null'.
  *
  * Version 10 added [TagEntity.target].
  *
@@ -20,11 +25,27 @@ import me.bumiller.ddcomp.core.database.entity.TagEntity
 internal object Migration_9_10 : Migration(9, 10) {
 
     /**
-     * Statement updates the table schema to include the 'target' column.
+     * Statement updates the tag table schema to include the 'target' column.
      */
-    private const val AlterTableStatement = """
+    private const val AlterTableTagsStatement = """
             ALTER TABLE tags
             ADD COLUMN target TEXT NOT NULL DEFAULT ''
+        """
+
+    /**
+     * Statement updates the dream table schema to include the 'clearness' column.
+     */
+    private const val AlterTableDreamsClearnessStatement = """
+            ALTER TABLE dreams
+            ADD COLUMN clearness TEXT
+        """
+
+    /**
+     * Statement updates the dream table schema to include the 'intensity' column.
+     */
+    private const val AlterTableDreamsIntensityStatement = """
+            ALTER TABLE dreams
+            ADD COLUMN intensity TEXT
         """
 
     /**
@@ -113,8 +134,10 @@ internal object Migration_9_10 : Migration(9, 10) {
         """
 
     override fun migrate(connection: SQLiteConnection) = connection.run {
-        // Change the table schema
-        execSQL(AlterTableStatement)
+        // Change the tables schema
+        execSQL(AlterTableTagsStatement)
+        execSQL(AlterTableDreamsClearnessStatement)
+        execSQL(AlterTableDreamsIntensityStatement)
 
         /*
          * Give target according to rules:
